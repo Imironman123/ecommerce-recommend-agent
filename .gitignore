@@ -1,0 +1,16 @@
+.venv/
+pgdata/
+chroma_data/
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+.env
+backend/.env
+*.log
+.code_pdf_preview.html
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.DS_Store

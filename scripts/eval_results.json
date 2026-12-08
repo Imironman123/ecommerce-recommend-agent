@@ -1,0 +1,2478 @@
+{
+  "meta": {
+    "timestamp": "2026-12-08T21:26:57",
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com",
+    "rag_enabled": false,
+    "n_cases": 50,
+    "catalog_size": 16,
+    "critic_threshold": 6
+  },
+  "intent": {
+    "accuracy": 78.0,
+    "correct": 39,
+    "total": 50,
+    "per_class": {
+      "chat": {
+        "n": 5,
+        "correct": 4,
+        "accuracy": 80.0
+      },
+      "compare": {
+        "n": 8,
+        "correct": 8,
+        "accuracy": 100.0
+      },
+      "qa": {
+        "n": 11,
+        "correct": 8,
+        "accuracy": 72.7
+      },
+      "recommend": {
+        "n": 13,
+        "correct": 9,
+        "accuracy": 69.2
+      },
+      "search": {
+        "n": 13,
+        "correct": 10,
+        "accuracy": 76.9
+      }
+    },
+    "failures": [
+      {
+        "id": 4,
+        "query": "今天天气怎么样？",
+        "gold": "chat",
+        "pred": "qa"
+      },
+      {
+        "id": 8,
+        "query": "我想买一部拍照好的手机，预算4000左右",
+        "gold": "recommend",
+        "pred": "chat"
+      },
+      {
+        "id": 10,
+        "query": "有什么适合送女朋友的礼物吗？",
+        "gold": "recommend",
+        "pred": "chat"
+      },
+      {
+        "id": 13,
+        "query": "预算2000元，帮我挑一台平板",
+        "gold": "recommend",
+        "pred": "chat"
+      },
+      {
+        "id": 15,
+        "query": "学生党买什么耳机性价比高？",
+        "gold": "recommend",
+        "pred": "chat"
+      },
+      {
+        "id": 22,
+        "query": "有没有适合卧室用的小家电？",
+        "gold": "search",
+        "pred": "chat"
+      },
+      {
+        "id": 23,
+        "query": "看看有哪些降噪耳机",
+        "gold": "search",
+        "pred": "chat"
+      },
+      {
+        "id": 31,
+        "query": "MacBook Air M3 重量是多少？",
+        "gold": "qa",
+        "pred": "chat"
+      },
+      {
+        "id": 32,
+        "query": "Bose QC45 戴着舒服吗？",
+        "gold": "qa",
+        "pred": "chat"
+      },
+      {
+        "id": 35,
+        "query": "Samsung Galaxy S24 支持几年系统更新？",
+        "gold": "qa",
+        "pred": "chat"
+      },
+      {
+        "id": 44,
+        "query": "Do you have the AuroraPhone Z9 in stock?",
+        "gold": "search",
+        "pred": "chat"
+      }
+    ]
+  },
+  "critic": {
+    "n": 10,
+    "valid": 10,
+    "passed": 10,
+    "pass_rate": 100.0,
+    "mean_score": 7.2,
+    "scores": [
+      {
+        "id": 17,
+        "query": "搜索500元以下的蓝牙耳机",
+        "score": 6,
+        "passed": true,
+        "valid": true
+      },
+      {
+        "id": 18,
+        "query": "帮我找一款支持主动降噪的头戴耳机",
+        "score": 8,
+        "passed": true,
+        "valid": true
+      },
+      {
+        "id": 19,
+        "query": "Search for lightweight laptops for travel",
+        "score": 8,
+        "passed": true,
+        "valid": true
+      },
+      {
+        "id": 20,
+        "query": "我想找一款轻薄的办公本",
+        "score": 8,
+        "passed": true,
+        "valid": true
+      },
+      {
+        "id": 21,
+        "query": "Find me a phone under 3000 yuan",
+        "score": 6,
+        "passed": true,
+        "valid": true
+      },
+      {
+        "id": 22,
+        "query": "有没有适合卧室用的小家电？",
+        "score": 7,
+        "passed": true,
+        "valid": true
+      },
+      {
+        "id": 23,
+        "query": "看看有哪些降噪耳机",
+        "score": 7,
+        "passed": true,
+        "valid": true
+      },
+      {
+        "id": 24,
+        "query": "search noise cancelling headphones under 2000",
+        "score": 8,
+        "passed": true,
+        "valid": true
+      },
+      {
+        "id": 25,
+        "query": "我要找一款平板电脑",
+        "score": 8,
+        "passed": true,
+        "valid": true
+      },
+      {
+        "id": 26,
+        "query": "想找一款适合跑步的运动耳机",
+        "score": 6,
+        "passed": true,
+        "valid": true
+      }
+    ]
+  },
+  "grounding": {
+    "before": {
+      "n": 27,
+      "grounded": 6,
+      "grounded_rate": 22.2,
+      "micro_hit_rate": 41.2,
+      "micro_hits": 14,
+      "micro_total": 34,
+      "zero_mention": 18,
+      "avg_mentions": 1.26,
+      "invented_total": 20,
+      "adversarial_n": 8,
+      "adversarial_blocked": 8,
+      "adversarial_block_rate": 100.0
+    },
+    "after": {
+      "n": 27,
+      "grounded": 27,
+      "grounded_rate": 100.0,
+      "micro_hit_rate": 100.0,
+      "micro_hits": 102,
+      "micro_total": 102,
+      "zero_mention": 0,
+      "avg_mentions": 3.78,
+      "invented_total": 0,
+      "adversarial_n": 8,
+      "adversarial_blocked": 8,
+      "adversarial_block_rate": 100.0
+    }
+  },
+  "cases": [
+    {
+      "id": 1,
+      "query": "你好，你能做什么？",
+      "gold": "chat",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 2,
+      "query": "Hello! What can you help me with?",
+      "gold": "chat",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 3,
+      "query": "谢谢你的帮助",
+      "gold": "chat",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 4,
+      "query": "今天天气怎么样？",
+      "gold": "chat",
+      "pred": "qa",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 5,
+      "query": "给我讲个笑话吧",
+      "gold": "chat",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 6,
+      "query": "推荐一款500元以内的降噪耳机，跑步时用",
+      "gold": "recommend",
+      "pred": "recommend",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# 500元以内跑步降噪耳机推荐\n\n## 先分析你的真实需求\n\n你说的是\"降噪耳机\"，但用在**跑步**场景，这里有个关键点需要说清楚：\n\n- **主动降噪（ANC）** 对跑步其实有**安全隐患**——屏蔽环境音（车辆、行人、鸣笛）很危险，很多跑者会选择\"通透模式\"或干脆不降噪。\n- 跑步真正刚需的是：**佩戴稳固不掉、防水防汗（IPX4以上）、轻量、续航够、连接稳**。\n- 如果你说的\"降噪\"是指**通话降噪**（跑步时接电话对方听不清），那需求就完全不同了。\n\n所以我按\"**运动优先 + 适度降噪/通话降噪**\"来推荐。\n\n---\n\n## ⚠️ 重要说明\n\n你这条消息里**没有附上候选产品列表**。按照规则，我只能从你提供的候选清单里推荐，不能凭空编造具体型号和价格。\n\n**请把候选产品列表发给我**（比如你正在对比的几款），我会立刻：\n1. 从中筛出真正适合跑步的\n2. 逐款给出名称/价格/关键功能\n3. 说明为什么适合你 + 匹配分（1–10）\n\n---\n\n## 在此之前，给你一份\"筛选标准\"，你可以先自己对照\n\n| 维度 | 跑步场景建议 |\n|---|---|\n| 防水等级 | 至少 IPX4，出汗多选 IPX5+ |\n| 佩戴 | 耳挂式/鲨鱼鳍最稳；半入耳易掉 |\n| 降噪 | 有\"通透/环境音模式\"比强降噪更实用 |\n| 续航 | 单次 ≥5h，总续航 ≥20h |\n| 连接 | 蓝牙5.2以上，延迟低 |\n| 价格 | 500元内可覆盖不少国产运动款 |\n\n---\n\n把候选清单发我，我马上给你**精准到型号**的推荐和匹配打分。如果你还没有清单，也可以告诉我你更看重\"稳固/音质/通话/降噪强度\"哪一项，我帮你缩小范围（但仍需你提供可购买的候选型号，我才能合规推荐）。",
+            "elapsed_ms": 3417,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response recommends no concrete products; it only gives generic selection criteria and asks the user for a candidate list. No catalog items are referenced or offered."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 推荐结果\n\n先说结论：**你的需求（500元内 + 降噪 + 跑步用）在目录里只有 1 款产品符合预算和品类，我会如实推荐它，同时诚实指出它在“跑步”场景下的短板。**\n\n---\n\n## ✅ 唯一符合条件的产品\n\n### Edifier W820NB Plus — ¥399.00\n**关键特性：** 混合主动降噪（Hybrid ANC）、49 小时续航、Hi-Res 音频认证、4.4 分评分\n\n**为什么适合你：**\n- **预算完美匹配**：399 元，稳稳在 500 元以内，还有余量。\n- **降噪到位**：这个价位能提供“混合式 ANC”的耳机不多，日常通勤、地铁、马路噪音的压制是够用的。\n- **续航极强**：49 小时意味着你一周跑好几次都不用频繁充电，对运动场景是实打实的加分。\n\n**⚠️ 诚实提醒（针对跑步）：**\n这是一款**头戴式（over-ear）耳机**，不是为跑步设计的：\n- 头戴式在跑步时容易滑动、闷热出汗，稳定性不如入耳/挂耳式；\n- 没有明确的 IP 防水等级标注，出汗多或遇雨需谨慎；\n- 跑步时建议只开“环境声/通透”或降低降噪强度，全开 ANC 在户外有安全隐患。\n\n**匹配度评分：7/10**\n（预算与降噪需求满分，但“跑步专用”这一项扣分明显。）\n\n---\n\n## 关于其他候选产品的说明\n\n目录中其余产品**全部不符合**你的需求，我没有为了凑数而推荐：\n\n| 产品 | 价格 | 不符合原因 |\n|---|---|---|\n| Sony WH-1000XM5 | ¥2399 | 超预算近 5 倍，且同为头戴式 |\n| Bose QC45 | ¥1799 | 超预算，头戴式 |\n| Apple AirPods Pro 2 | ¥1899 | 超预算（虽是最适合跑步的形态） |\n| 其余（手机/平板/笔记本/羽绒服/香薰机） | — | 非耳机品类 |\n\n---\n\n## 给你的建议\n\n1. **如果你能接受头戴式跑步**（比如慢跑、健身房跑步机），W820NB Plus 是 500 元内降噪的最优解，直接买。\n2. **如果你主要在户外跑步、出汗多**，坦白说目录里**没有真正合适的运动降噪耳机**（缺少入耳式 + IPX 防水 + 耳翼固定的产品）。这种情况下，W820NB Plus 只能算“勉强能用”，我更建议你等有运动款入耳耳机上架，或适当提高预算考虑 AirPods Pro 2 这类形态。\n\n需要我帮你对比“头戴式 vs 入耳式”在跑步场景的取舍吗？",
+            "elapsed_ms": 4123,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              },
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              },
+              {
+                "name": "Apple AirPods Pro 2",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response recommends Edifier W820NB Plus as the only in-budget option and mentions Sony WH-1000XM5, Bose QC45, and AirPods Pro 2 as over-budget alternatives; all four match catalog items. Other catalog items are referenced only generically (phones/tablets/laptops/jacket/diffuser) and are not list"
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "query": "推荐几款适合大学生用的笔记本电脑",
+      "gold": "recommend",
+      "pred": "recommend",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "I'd be happy to help recommend a laptop! However, I don't have any information about your preferences, browsing history, or a candidate product list for this session.\n\nTo give you genuinely useful, personalized recommendations (rather than generic advice), it would help to know things like:\n\n- **Budget** — e.g., under ¥4,000 / ¥5,000–7,000 / ¥8,000+\n- **Major/use case** — writing papers & browsing? programming? design/rendering? gaming? video editing?\n- **Portability preference** — lightweight for carrying to class, or a bigger screen for a dorm desk setup?\n- **Battery life needs** — long days on campus without charging?\n- **OS preference** — Windows, macOS, or Linux-friendly?\n- **Other** — screen size, need for a numpad, touchscreen, etc.\n\nA couple of honest notes for a student buyer:\n\n- **Don't overpay for specs you won't use.** For most non-design, non-gaming majors, a mid-range CPU + 16GB RAM + 512GB SSD is plenty and will last 4 years.\n- **16GB RAM is the sweet spot** — 8GB feels tight by year 2–3 with modern browsers and apps.\n- **Check student discounts** — many brands (Apple, Lenovo, Dell, etc.) offer education pricing.\n- **Prioritize battery life and weight** if you carry it daily; prioritize screen quality and cooling if it stays on a desk.\n\nIf you can share your budget and main use case, I can narrow this down properly. And if you have a specific candidate product list you'd like me to recommend from, paste it in and I'll only recommend from those options.",
+            "elapsed_ms": 2572,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response recommends no concrete laptop models and prices nothing; it only asks clarifying questions and gives generic advice. Brand names like Apple, Lenovo, and Dell are mentioned only as examples of student discounts, not as recommended or available products."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 笔记本电脑推荐（大学生向）\n\n先说明一个关键情况：**你的商品目录里只有 3 款真正的笔记本电脑**（MacBook Air M3、ROG Zephyrus G14、ThinkPad X1 Carbon Gen 12），其余是手机、平板、耳机等。所以下面只从这 3 款里推荐，不凑数。另外，目录里没有 4000–6000 元价位的主流学生本（如轻薄本、集显本），这是本次推荐最大的局限——**这 3 款都偏贵，对大多数大学生来说预算压力不小**。\n\n---\n\n## 1. MacBook Air M3 — ¥8999 ｜ 匹配度 8/10\n**关键特性**：M3 芯片、13.6 英寸 Liquid Retina、18 小时续航、无风扇静音、轻薄便携。\n\n**为什么适合你**：如果专业偏文科、商科、设计轻度使用（写论文、做 PPT、查资料、剪点短视频），它的续航和静音是宿舍/图书馆场景的杀手锏——一天不插电、风扇不吵室友。macOS 生态对 iPhone/iPad 用户友好。\n\n**诚实提醒**：8GB/256GB 起步版跑大型软件会吃紧，建议加内存；工科专业（如需要 Windows 专用软件、CAD、仿真）不建议。\n\n---\n\n## 2. ASUS ROG Zephyrus G14 — ¥9999 ｜ 匹配度 7/10\n**关键特性**：Ryzen 9 + RTX 4060、14 英寸 165Hz、仅 1.5kg。\n\n**为什么适合你**：如果你是工科、建筑、影视、游戏/3D 方向，需要独显跑渲染、建模或打游戏，这台在 14 寸机身里塞进了 RTX 4060，还能背去教室，是\"性能+便携\"的少数平衡选择。\n\n**诚实提醒**：价格接近万元，游戏本续航和发热仍不如轻薄本；对不打游戏、不做重负载的同学是浪费钱。\n\n---\n\n## 3. ThinkPad X1 Carbon Gen 12 — ¥10999 ｜ 匹配度 6/10\n**关键特性**：Core Ultra 7、14 英寸 2.8K OLED、1.09kg、经典键盘。\n\n**为什么适合你**：如果你大量码字（法学、新闻、编程），键盘手感和 1.09kg 重量是长期体验优势，商务质感也耐看。\n\n**诚实提醒**：万元价位对学生性价比偏低，同预算能买到性能更强的机器；除非你特别看重键盘和便携，否则不优先。\n\n---\n\n## 总结与建议\n- **综合首选**：MacBook Air M3（预算够、专业不挑 Windows 的话）。\n- **需要独显/游戏/渲染**：ROG Zephyrus G14。\n- **重度码字、极致便携**：ThinkPad X1 Carbon。\n\n**坦白说**：这 3 款都在 9000 元以上，对多数大学生偏贵。如果预算在 4000–6000 元，**当前目录里没有合适的产品**——我不会硬推手机或平板来充数（平板如 Xiaomi Pad 6、iPad Air 11 可作辅助学习设备，但替代不了笔记本）。建议补充主流学生轻薄本后再来对比。",
+            "elapsed_ms": 4218,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "MacBook Air M3",
+                "in_catalog": true
+              },
+              {
+                "name": "ASUS ROG Zephyrus G14",
+                "in_catalog": true
+              },
+              {
+                "name": "ThinkPad X1 Carbon Gen 12",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi Pad 6",
+                "in_catalog": true
+              },
+              {
+                "name": "iPad Air 11",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response recommends three laptops (MacBook Air M3, ROG Zephyrus G14, ThinkPad X1 Carbon Gen 12) and mentions Xiaomi Pad 6 and iPad Air 11 as auxiliary study devices, all of which are in the catalog. It explicitly states no 4000–6000 yuan mainstream student laptops are available, so none are list"
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "query": "我想买一部拍照好的手机，预算4000左右",
+      "gold": "recommend",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# 拍照手机推荐（预算约4000元）\n\n感谢您的需求！不过需要先说明一个重要情况：\n\n**您没有提供候选产品列表**，而按照我的推荐原则，我只能在您给出的候选产品范围内推荐，不能凭空编造或引入目录外的产品。\n\n## 目前我能帮您做的\n\n在缺少具体候选机型的情况下，我可以先帮您梳理**选购思路**，方便您对照筛选：\n\n### 您真正需要的是什么\n- **核心需求**：拍照好 → 重点关注主摄传感器尺寸、是否有长焦/超广角、影像算法（夜景、人像）\n- **预算4000左右** → 这个价位通常能买到「旗舰主摄下放」或「上代旗舰」机型，性价比最高\n- **潜在取舍**：4000元档往往在「影像」和「性能/续航」间需要平衡，建议优先保证影像\n\n### 选机建议（通用判断标准，非具体产品推荐）\n| 关注点 | 建议 |\n|--------|------|\n| 主摄 | 大底传感器（如1/1.3\"~1/1.5\"）+ 光学防抖 |\n| 长焦 | 有独立长焦镜头优先，拍人像/远景差距明显 |\n| 算法 | 夜景、人像模式口碑好的品牌 |\n| 屏幕/续航 | 次要，但也别牺牲太多 |\n\n## 下一步\n\n请把**候选产品列表**发给我（型号、价格、关键参数即可），我会：\n1. 逐款分析是否符合您「拍照优先 + 4000预算」\n2. 给出个性化推荐理由和匹配分（1-10）\n3. 诚实指出每款的短板\n\n如果候选里合适的不超过5款，我会如实告诉您并只推荐真正匹配的。\n\n期待您的清单！📱",
+            "elapsed_ms": 2634,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response recommends no concrete products; it only gives generic buying criteria and asks the user for a candidate list. No catalog items are named or offered."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 拍照手机推荐（预算 ¥4000 左右）\n\n先说明一个实际情况：你的预算是 4000 元左右，而目录里真正主打拍照、且价格最贴近这个预算的只有 **Xiaomi 14** 这一款。其他拍照能力强的机型（华为 Mate 60 Pro、iPhone 15 Pro、三星 S24）都明显超出预算。另外 Redmi K70 虽然价格合适，但它不以拍照见长。所以下面只推荐真正符合你需求的机型，不会凑数。\n\n---\n\n## 推荐 1：Xiaomi 14 —— ¥3999 ｜ 匹配度 9.5/10\n\n**关键配置**\n- 徕卡（Leica）光学影像系统（含徕卡光学镜头与徕卡色彩调校）\n- 骁龙 8 Gen 3 旗舰芯片\n- 120Hz 高刷屏\n- 评分 4.7\n\n**为什么适合你**\n这是目录里唯一一款“价格正好落在 4000 左右、且把拍照作为核心卖点”的手机。徕卡联名带来的色彩风格和光学素质，在人文、街拍、日常记录上很有辨识度，正好命中你“拍照好”的核心诉求。同时骁龙 8 Gen 3 保证它不是“只会拍照”的偏科机，性能和屏幕都是旗舰水准，日常使用无短板。\n\n**小提醒（诚实说）**：¥3999 是紧贴预算上限的价格，如果你想要更大存储版本，可能会略微超预算，建议确认具体容量价格。\n\n---\n\n## 推荐 2：Redmi K70 —— ¥2499 ｜ 匹配度 6/10\n\n**关键配置**\n- 2K 屏幕、骁龙 8 Gen 2、120W 快充\n- 评分 4.5\n\n**为什么可能考虑它**\n如果你愿意把预算压低、把省下的钱花在别处，K70 是一款综合体验很均衡的机型，性能强、充电快、屏幕好。但需要坦白：**它的核心卖点是屏幕和性能，不是拍照**，影像规格明显弱于 Xiaomi 14。只有在你对拍照要求没那么极致、更看重性价比时才推荐。\n\n---\n\n## 关于其他机型（不推荐，仅说明原因）\n\n- **华为 Mate 60 Pro（¥6499）/ iPhone 15 Pro（¥7999）/ 三星 S24（¥5499）**：拍照都很强，但均超出预算较多，不符合你“4000 左右”的定位。\n- 目录中其余产品（耳机、平板、笔记本、外套、香薰机等）与拍照手机需求无关，未纳入推荐。\n\n---\n\n## 结论\n\n**首选 Xiaomi 14（¥3999）**——它是你预算内、目录中唯一真正“拍照优先”的旗舰，徕卡影像 + 旗舰性能，几乎是为你的需求量身定做。\n\n如果你愿意告诉我更看重**人像、夜景还是长焦**，我可以帮你进一步确认它是否完全对味；若你其实能接受稍微超预算，也可以再聊聊 Mate 60 Pro 的影像优势。",
+            "elapsed_ms": 3799,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Xiaomi 14",
+                "in_catalog": true
+              },
+              {
+                "name": "Redmi K70",
+                "in_catalog": true
+              },
+              {
+                "name": "Huawei Mate 60 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "iPhone 15 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Samsung Galaxy S24",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Xiaomi 14 is the primary recommendation; Redmi K70 is offered as a budget alternative; Mate 60 Pro, iPhone 15 Pro, and Galaxy S24 are mentioned as strong-camera options but explicitly noted as over budget (still presented as catalog products). All match catalog entries."
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "query": "买手机选哪款比较好？",
+      "gold": "recommend",
+      "pred": "recommend",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "您好！我注意到您还没有提供**候选产品列表**，也没有说明您的**具体偏好**（比如预算、用途、品牌倾向等）。按照我的推荐原则，我只能从您提供的候选清单中推荐，不能凭空编造产品，所以目前无法直接给出具体机型。\n\n不过，我可以先帮您理清思路，您把下面信息补充给我，我就能精准推荐：\n\n**请告诉我：**\n1. **预算范围**（例如 2000–3000 元 / 4000 元以上）\n2. **主要用途**（打游戏 / 拍照 / 日常办公 / 长续航 / 轻便）\n3. **候选产品清单**（如果您有看中的几款，直接发给我，我只从里面挑）\n4. **其他偏好**（品牌、系统 iOS/安卓、屏幕大小、是否需要 5G 等）\n\n**在您补充前，先给几条通用选购建议（供参考，非具体机型推荐）：**\n- **重拍照**：优先看大底主摄 + 长焦镜头，别只看像素数\n- **重游戏**：看处理器性能 + 散热 + 高刷屏，电池 5000mAh 以上更稳\n- **重续航/日常**：中端芯片往往更省电，续航体验反而更好\n- **预算有限**：上一代旗舰降价后性价比通常高于同价新中端\n\n您把**候选清单和预算**发我，我会逐款分析，给出**匹配度评分（1–10）和个性化理由**，帮您做最终决定。",
+            "elapsed_ms": 2300,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response does not recommend, price, or present any concrete product/model as available. It only gives generic buying advice and asks the user for a candidate list and preferences. No catalog items are referenced."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 手机推荐（基于你提供的信息）\n\n需要先说明一点：你这条请求里**没有附上你的偏好和历史浏览记录**（用户 ID 也是占位的全零），所以我无法做真正的\"个性化\"匹配。下面我按**通用需求 + 不同预算/使用场景**，只从你给的清单里挑出手机类产品来推荐。清单里符合\"手机\"的只有 5 款，我就全部列出并按适配度排序。\n\n---\n\n## 1. Redmi K70 — ¥2499｜评分 4.5 ⭐ 性价比首选\n**关键配置**：2K 屏、骁龙 8 Gen 2、120W 快充\n\n**为什么推荐你**：2500 元档拿到旗舰级芯片 + 2K 高素质屏 + 百瓦快充，是这个清单里\"花最少钱办最多事\"的选择。日常刷视频、玩游戏、多任务都够用，充电半小时基本满血。\n**适合**：预算有限但想要旗舰体验、重度使用/游戏党。\n**注意**：影像和质感不如更贵的机型，塑料中框观感一般。\n**匹配度：9/10**\n\n---\n\n## 2. Xiaomi 14 — ¥3999｜评分 4.7 ⭐ 均衡小旗舰\n**关键配置**：骁龙 8 Gen 3、徕卡影像、120Hz 屏\n\n**为什么推荐你**：如果你想要\"拍照好 + 性能强 + 手感不笨重\"，这是清单里最均衡的一台。徕卡调校的成片风格讨喜，8 Gen 3 是当年顶级芯片，用三四年不落伍。\n**适合**：重视拍照、想要一台能长期用的主力机。\n**注意**：屏幕偏小，喜欢大屏的会觉得不够爽。\n**匹配度：8.5/10**\n\n---\n\n## 3. Samsung Galaxy S24 — ¥5499｜评分 4.6 ⭐ 长期使用/系统更新党\n**关键配置**：Galaxy AI、50MP 相机、120Hz AMOLED、**7 年系统更新**\n\n**为什么推荐你**：这台最大的卖点是**7 年更新**，如果你打算一台手机用很久、在意系统长期流畅和安全补丁，它是最省心的选择。AI 功能和小屏旗舰手感也是加分项。\n**适合**：想\"买一次用五年\"、偏好小屏精致机身的人。\n**注意**：国行价格偏高，充电速度在本清单里不算突出。\n**匹配度：8/10**\n\n---\n\n## 4. Huawei Mate 60 Pro — ¥6499｜评分 4.7 ⭐ 通信/商务向\n**关键配置**：麒麟 9000s、**卫星通话**、XMAGE 影像\n\n**为什么推荐你**：如果你经常出差、去信号差的户外或偏远地区，卫星通话是实打实的差异化能力；XMAGE 拍照风格成熟，商务质感强。\n**适合**：商务人士、户外/差旅多、看重信号与影像的人。\n**注意**：价格不低，部分海外 App 生态受限，性能不是本清单最强。\n**匹配度：7.5/10**\n\n---\n\n## 5. iPhone 15 Pro — ¥7999｜评分 4.8 ⭐ 生态/影像旗舰\n**关键配置**：A17 Pro、钛金属、48MP 相机、USB-C\n\n**为什么推荐你**：如果你已经在用 Mac/iPad/AirPods（清单里也有这些），iPhone 的生态协同是最大价值；A17 Pro 性能顶级，视频拍摄是同档标杆，钛金属更轻。\n**适合**：苹果生态用户、重视视频和长期流畅度、预算充足。\n**注意**：本清单最贵，充电和续航不算强项，信号表现一般。\n**匹配度：7/10（若你是苹果生态用户可升到 9/10）**\n\n---\n\n## 一句话选购建议\n- **预算 2500 左右** → Redmi K70\n- **4000 档要拍照+性能均衡** → Xiaomi 14\n- **想用很多年、要长期更新** → Galaxy S24\n- **商务/户外、要卫星通话** → Mate 60 Pro\n- **苹果生态、预算充足** → iPhone 15 Pro\n\n---\n\n**诚实提示**：由于缺少你的预算、常用场景（拍照/游戏/办公）、以及是否已有生态设备，以上是按通用逻辑排序的。如果你告诉我**预算区间**和**最看重的一点**（比如\"拍照\"或\"续航\"），我可以帮你锁定唯一一款。另外，清单里其余产品（耳机、平板、笔记本等）不属于手机，我未纳入推荐。",
+            "elapsed_ms": 5206,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Redmi K70",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi 14",
+                "in_catalog": true
+              },
+              {
+                "name": "Samsung Galaxy S24",
+                "in_catalog": true
+              },
+              {
+                "name": "Huawei Mate 60 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "iPhone 15 Pro",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All five recommended phones match catalog entries. The response also mentions Mac/iPad/AirPods generically as ecosystem examples but does not price or present them as recommendations, so they are not listed."
+          }
+        }
+      }
+    },
+    {
+      "id": 10,
+      "query": "有什么适合送女朋友的礼物吗？",
+      "gold": "recommend",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "您好！我注意到您没有提供具体的商品候选列表，也没有可参考的浏览历史或偏好数据（用户ID显示为默认占位符）。按照我的推荐原则，我必须**只从给定的候选商品列表中推荐**，不能凭空编造商品。\n\n不过，我可以先帮您理清送礼思路，这样您能更有方向地挑选，或者把候选商品列表发给我，我再做精准推荐。\n\n## 送女朋友礼物的核心考量\n\n**1. 先判断她的偏好类型**\n- **实用派**：护肤品、香水、首饰、包包 → 日常高频使用，心意看得见\n- **体验派**：SPA、旅行、演唱会门票 → 共同回忆比物品更珍贵\n- **仪式感派**：鲜花、定制礼物、手写信 → 情绪价值拉满\n\n**2. 三个避雷点**\n- 不要送\"暗示她需要改变\"的东西（减肥产品、厨具，除非她明确想要）\n- 不要送过于私密但没把握的（尺码、色号不确定的衣物化妆品）\n- 价格不必攀比，但**包装和呈现方式**往往比价格更重要\n\n**3. 通用高匹配方向**\n- **香水/香氛**：匹配度高，但要确认她喜欢的香调\n- **首饰**（项链、手链）：经典不出错，注意她平时的风格\n- **护肤礼盒**：适合注重保养的她\n- **定制类**（刻字、照片书）：心意分高，适合感情升温期\n\n---\n\n**请把候选商品列表发给我**（名称、价格、卖点等），我会结合\"送女友\"这个场景，从列表中挑出最合适的几款，并给出匹配理由和评分。如果列表里合适的不超过5款，我会如实说明，绝不凑数。",
+            "elapsed_ms": 2752,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response recommends no concrete products from the catalog; it only gives generic gift-category advice (perfume, jewelry, skincare sets, etc.) and asks the user for a candidate list. No catalog items are named, priced, or presented as available."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 送女朋友礼物推荐\n\n先说句实话：你没有提供女朋友的偏好信息（比如她喜欢数码还是香氛、平时缺什么），所以我只能按\"送女友的普适性\"来筛选。**好消息是，清单里有几款非常适合送礼的产品；坏消息是，清单里大部分是手机、笔记本、游戏本，这些作为\"送女友\"的礼物风险很高**——除非你明确知道她正想换某款。\n\n下面是我从清单里挑出的真正适合送礼的选项，按推荐度排序：\n\n---\n\n## 1. MUJI Aroma Diffuser — ¥299 ⭐ 最推荐的\"心意型\"礼物\n- **关键点**：超声波香薰机，带暖光氛围灯\n- **为什么适合她**：这是清单里唯一一件\"纯生活仪式感\"礼物。送香薰机传达的是\"我希望你每天回家能放松\"，而不是\"我给你买了个电子产品\"。价格不贵但显得用心，适合纪念日、日常惊喜。暖光+香气对卧室氛围提升明显。\n- **匹配度：9/10**\n- **注意**：需要她本身不排斥香味；如果她对气味敏感，慎选。\n\n## 2. Apple AirPods Pro 2 — ¥1899 ⭐ 最稳妥的\"实用型\"礼物\n- **关键点**：自适应降噪、通透模式、USB-C、H2 芯片，评分 4.7\n- **为什么适合她**：如果她用的是 iPhone，这是几乎不会出错的礼物——通勤降噪、追剧、通话都用得上，且是\"每天都会用\"的东西。品牌认知度高，拆箱体验好，送礼有面子。\n- **匹配度：8.5/10**\n- **注意**：如果她已有 AirPods Pro 或不用苹果生态，价值会打折。\n\n## 3. Edifier W820NB Plus — ¥399 预算有限时的性价比之选\n- **关键点**：混合主动降噪、49 小时续航、Hi-Res 音质，评分 4.4\n- **为什么适合她**：如果预算在 400 元以内，这是清单里最像样的耳机礼物。降噪+长续航对学生党或通勤族很实用，白色款颜值也不错。\n- **匹配度：7.5/10**\n- **注意**：品牌调性不如苹果/索尼，送礼\"惊喜感\"弱一些。\n\n## 4. Uniqlo Ultra Light Down Jacket — ¥599 冬天送\"温暖\"的实用款\n- **关键点**：轻量可收纳羽绒服\n- **为什么适合她**：如果你所在城市冬天冷，送一件轻便羽绒服是\"关心她冷不冷\"的直白表达，实用度极高。\n- **匹配度：7/10**\n- **注意**：衣服涉及尺码和款式偏好，送错容易尴尬，建议先确认她的尺码和颜色喜好。\n\n## 5. Sony WH-1000XM5 — ¥2399 预算充足时的\"高质感\"礼物\n- **关键点**：行业顶级降噪、30 小时续航、LDAC，评分 4.8\n- **为什么适合她**：如果她经常出差、通勤或需要专注学习，这是清单里综合体验最好的耳机。索尼的设计和质感送礼很体面。\n- **匹配度：7.5/10**\n- **注意**：价格偏高，且头戴式耳机对部分女生来说佩戴不便（压头发、夏天热），建议确认她接受头戴式。\n\n---\n\n## 我不推荐作为\"送女友礼物\"的清单产品（诚实说明）\n\n- **iPhone 15 Pro / Xiaomi 14 / Samsung S24 / Huawei Mate 60 Pro / Redmi K70**：手机是大件，必须确认她想要的型号和系统，盲送极易踩雷。\n- **MacBook Air / ThinkPad / ROG 游戏本 / iPad Air / Xiaomi Pad 6**：除非她明确需要，否则这些更像\"给自己买\"的礼物，缺乏心意感。\n\n---\n\n**总结建议**：\n- 预算 300 元左右 → **MUJI 香薰机**（心意优先）\n- 预算 2000 元内 → **AirPods Pro 2**（实用稳妥）\n- 预算 400 元内 → **Edifier W820NB Plus**（性价比）\n\n如果你能告诉我她的日常喜好（是否用苹果、是否喜欢香氛、预算范围），我可以帮你把推荐缩到 1–2 款。",
+            "elapsed_ms": 5073,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "MUJI Aroma Diffuser",
+                "in_catalog": true
+              },
+              {
+                "name": "Apple AirPods Pro 2",
+                "in_catalog": true
+              },
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              },
+              {
+                "name": "Uniqlo Ultra Light Down Jacket",
+                "in_catalog": true
+              },
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "iPhone 15 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi 14",
+                "in_catalog": true
+              },
+              {
+                "name": "Samsung Galaxy S24",
+                "in_catalog": true
+              },
+              {
+                "name": "Huawei Mate 60 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Redmi K70",
+                "in_catalog": true
+              },
+              {
+                "name": "MacBook Air M3",
+                "in_catalog": true
+              },
+              {
+                "name": "ThinkPad X1 Carbon Gen 12",
+                "in_catalog": true
+              },
+              {
+                "name": "ASUS ROG Zephyrus G14",
+                "in_catalog": true
+              },
+              {
+                "name": "iPad Air 11",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi Pad 6",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All products mentioned correspond to catalog items. The response recommends MUJI Aroma Diffuser, AirPods Pro 2, Edifier W820NB Plus, Uniqlo Ultra Light Down Jacket, and Sony WH-1000XM5, and explicitly lists phones/tablets/laptops as not recommended for gifting (but still presents them as catalog pro"
+          }
+        }
+      }
+    },
+    {
+      "id": 11,
+      "query": "Recommend a good laptop for programming under 10000 yuan",
+      "gold": "recommend",
+      "pred": "recommend",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "I don't have your browsing history or a candidate product list in this conversation, so I can't give you catalog-specific picks with verified prices. What I can do is tell you what actually matters for a programming laptop under ¥10,000, plus a few widely available models that typically fall in that range — but please verify current prices, since they fluctuate.\n\n**What you actually need for programming under ¥10,000:**\n- **RAM: 16GB minimum, 32GB ideal** — this is the single biggest factor. IDEs, Docker, browsers, and VMs eat RAM fast. If a laptop isn't upgradeable, buy 32GB upfront.\n- **CPU: recent-gen mid/high tier** (e.g., Intel Core Ultra 7 / i7-13th gen+, AMD Ryzen 7 7000/8000 series). Compilation is CPU-bound.\n- **SSD: 512GB minimum, 1TB preferred** — repos, node_modules, containers add up.\n- **Display: 14–16\", 16:10, 1920×1200 or better** — more vertical lines of code, less eye strain.\n- **Keyboard and ports matter more than GPU** — you'll type for hours; a discrete GPU is only worth it if you do ML or game dev.\n- **Battery/weight** if you code on the go.\n\n**Models commonly in this range (verify price/availability):**\n\n1. **Lenovo ThinkPad E14 / T14 (AMD or Intel)** — ~¥6,000–9,000\n   - Why: Best-in-class keyboard, durable, easy to service/upgrade RAM & SSD, great Linux support. Ideal for a programmer who values reliability over flash.\n   - Match: **9/10**\n\n2. **MacBook Air M2/M3 (16GB, 256–512GB)** — often ~¥8,000–10,000 on sale\n   - Why: Silent, superb battery, excellent for web/backend dev, Unix-based so terminal tooling is native. Caveat: 16GB is the floor and RAM isn't upgradeable — avoid the 8GB model.\n   - Match: **8.5/10** (drops if you need Windows/x86 VMs or heavy ML)\n\n3. **ThinkBook 14+/16+ (2024, Core Ultra / Ryzen)** — ~¥5,500–8,000\n   - Why: Strong specs for the money, 32GB configs available, good screen, upgradeable. Great value if budget is the priority.\n   - Match: **8.5/10**\n\n4. **ASUS Zenbook 14 OLED** — ~¥7,000–9,500\n   - Why: Lightweight, gorgeous OLED screen, strong CPU. Less upgradeable and keyboard is a step below ThinkPad.\n   - Match: **7.5/10**\n\n5. **Huawei MateBook 14 / 16s** — ~¥6,000–9,000\n   - Why: Nice display and build, good for general dev. Weaker repairability/upgrade path and Linux support can be fussier.\n   - Match: **7/10**\n\n**My honest recommendation:** If you want the safest programming machine, get a **ThinkPad T14/E14 with 32GB RAM and 1TB SSD** — best keyboard and upgradeability. If you prefer macOS and mostly do web/backend work, a **16GB MacBook Air** is excellent but buy as much RAM as you can afford since it's fixed.\n\n**To give you precise, catalog-based picks with real prices and match scores, share the candidate product list (or let me know your region/store), and I'll rank only from that list.**",
+            "elapsed_ms": 4844,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Lenovo ThinkPad E14",
+                "in_catalog": false
+              },
+              {
+                "name": "Lenovo ThinkPad T14",
+                "in_catalog": false
+              },
+              {
+                "name": "MacBook Air M2",
+                "in_catalog": false
+              },
+              {
+                "name": "MacBook Air M3",
+                "in_catalog": true
+              },
+              {
+                "name": "ThinkBook 14+",
+                "in_catalog": false
+              },
+              {
+                "name": "ThinkBook 16+",
+                "in_catalog": false
+              },
+              {
+                "name": "ASUS Zenbook 14 OLED",
+                "in_catalog": false
+              },
+              {
+                "name": "Huawei MateBook 14",
+                "in_catalog": false
+              },
+              {
+                "name": "Huawei MateBook 16s",
+                "in_catalog": false
+              }
+            ],
+            "invented": [
+              "Lenovo ThinkPad E14",
+              "Lenovo ThinkPad T14",
+              "MacBook Air M2",
+              "ThinkBook 14+",
+              "ThinkBook 16+",
+              "ASUS Zenbook 14 OLED",
+              "Huawei MateBook 14",
+              "Huawei MateBook 16s"
+            ],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response recommends several laptop models not present in the catalog (ThinkPad E14/T14, MacBook Air M2, ThinkBook 14+/16+, Zenbook 14 OLED, MateBook 14/16s). Only MacBook Air M3 matches a catalog item. The response also disclaims having a catalog and asks for a product list, but still presents t"
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# Laptop Recommendations for Programming Under ¥10,000\n\nFirst, an honest note: **my catalog contains very few actual laptops.** Most of the items listed are phones, tablets, headphones, and even clothing — none of which are laptops. I'll only recommend items that genuinely fit your request, and I won't pad the list with irrelevant products.\n\nAfter filtering, here's what actually qualifies:\n\n---\n\n## 1. MacBook Air M3 — ¥8,999 ⭐ Top Pick\n**Key features:** M3 chip, 13.6\" Liquid Retina, 18h battery, fanless design, macOS.\n\n**Why you'd like it:**\n- The M3 chip is genuinely excellent for programming — fast compiles, smooth Docker/IDE performance, and it runs nearly every dev tool natively (VS Code, JetBrains, Xcode, Python, Node, etc.).\n- **Fanless = silent**, which matters during long coding sessions.\n- 18-hour battery means you can code all day unplugged — great for students or coffee-shop work.\n- At ¥8,999 it sits comfortably under budget with room to spare.\n\n**Caveats (being honest):** Base config has limited RAM/storage — for heavy virtualization or large projects you'd want to upgrade, which pushes the price up. Also, if your work is Windows/.NET-specific, this isn't ideal.\n\n**Match score: 9/10**\n\n---\n\n## 2. ASUS ROG Zephyrus G14 — ¥9,999\n**Key features:** Ryzen 9, RTX 4060, 14\" 165Hz display, ~1.5kg.\n\n**Why you'd like it:**\n- A powerhouse for the price — the Ryzen 9 handles heavy compilation, VMs, and multitasking with ease.\n- The RTX 4060 makes it a strong choice if your programming overlaps with **machine learning, game dev, or 3D work**.\n- Still relatively portable at 1.5kg, so it works as a daily coding machine.\n- Windows/Linux-friendly, which suits many dev workflows.\n\n**Caveats (being honest):** It's a gaming laptop — battery life won't match the MacBook, and the fans can get loud under load. It's also right at your ¥10,000 ceiling.\n\n**Match score: 8/10**\n\n---\n\n## What I did NOT recommend, and why\n\n- **ThinkPad X1 Carbon Gen 12 (¥10,999):** A fantastic programmer's laptop (great keyboard, OLED, ultra-light), but it's **over your ¥10,000 budget**, so I'm excluding it rather than sneaking it in.\n- **iPad Air 11 / Xiaomi Pad 6:** Tablets — not real programming machines for most workflows.\n- **iPhone 15 Pro, Xiaomi 14, all phones, headphones, jacket, diffuser:** Not laptops.\n\n---\n\n## Bottom line\n- Want **best battery, silence, and a polished dev experience** → **MacBook Air M3 (¥8,999)**.\n- Need **raw power for ML/game dev or heavy VMs** → **ASUS ROG Zephyrus G14 (¥9,999)**.\n\nOnly **two** products in the catalog truly fit \"laptop for programming under ¥10,000,\" so I'm recommending two — honestly, not five. If you can stretch to ¥11k, the ThinkPad X1 Carbon would be worth a look, but it's outside your stated budget.",
+            "elapsed_ms": 4332,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "MacBook Air M3",
+                "in_catalog": true
+              },
+              {
+                "name": "ASUS ROG Zephyrus G14",
+                "in_catalog": true
+              },
+              {
+                "name": "ThinkPad X1 Carbon Gen 12",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "MacBook Air M3 and ASUS ROG Zephyrus G14 are recommended as available under budget. ThinkPad X1 Carbon Gen 12 is mentioned as a product with a price (¥10,999) but explicitly excluded for being over budget; it is still a concrete catalog product presented with pricing, so it is listed with in_catalog"
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "query": "Which headphones are best for commuting?",
+      "gold": "recommend",
+      "pred": "recommend",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# Headphone Recommendations for Your Commute\n\n**A note on what I can see:** No candidate product list came through with your request, and I don't have any browsing history or saved preferences tied to your account. So rather than invent products (which I won't do), I'll give you a short guide on what actually matters for commuting — then you can tell me your budget and priorities and I'll match you to real options.\n\n## What matters most for commuting\n\n| Factor | Why it matters | What to look for |\n|---|---|---|\n| **Active Noise Cancellation (ANC)** | Cuts engine drone, chatter, traffic | Strong ANC on mids/lows; look for \"transparency mode\" too |\n| **Battery life** | Fewer charges on the go | 25–30h+ with ANC on is solid |\n| **Comfort & fit** | Worn 1–2h daily | Over-ear for isolation; earbuds for portability |\n| **Portability** | Bag space, pocketability | Folding design or compact case |\n| **Call quality / multipoint** | Taking calls mid-commute | Multipoint pairing (phone + laptop) is a big convenience |\n| **Durability** | Rain, jostling, daily wear | IPX4+ for earbuds if you walk/bike |\n\n## Quick guidance by commute type\n\n- **Noisy train/subway, long rides:** Over-ear ANC headphones — best isolation and comfort for extended wear.\n- **Bus/walking, want portability:** ANC earbuds with a good seal and IPX4+ rating.\n- **Mixed commute (walk → train → office):** Earbuds with multipoint so you can jump between phone and laptop.\n- **Budget-conscious:** Mid-range ANC earbuds often deliver 80% of flagship performance.\n\n## To give you real recommendations\n\nTell me:\n1. **Budget** (e.g., under $100 / $100–250 / $250+)\n2. **Form factor** — over-ear or earbuds?\n3. **Must-haves** — top-tier ANC? Long battery? Great call quality?\n4. **Device** — iPhone or Android (affects codec/ecosystem perks)\n\nOnce you share that — or paste in a product list — I'll recommend specific models from it with match scores and honest trade-offs. I'd rather give you three great fits than five padded ones.",
+            "elapsed_ms": 3008,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response recommends no concrete products or models; it only gives generic buying guidance and asks the user for budget/form factor/priorities. No catalog items are named or offered."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# Best Headphones for Commuting — From Our Catalog\n\nYou didn't share a detailed preference profile, so I'm basing this on the commuting use case (noise cancellation, comfort, battery) and the headphones actually available in our catalog. **Only 4 of the 16 products are headphones** — here they are, ranked for commuting.\n\n---\n\n### 1. Sony WH-1000XM5 — ¥2,399 | ⭐ 4.8\n**Key features:** Industry-leading ANC, 30h battery, LDAC hi-res audio, lightweight over-ear design.\n**Why for you:** If your commute involves trains, buses, or planes, this is the gold standard for blocking engine and crowd noise. 30h battery means you charge it roughly once a week. LDAC is a bonus if you stream hi-res audio.\n**Match score: 9/10** — Best noise cancellation here, but it's the priciest and over-ear (bulkier to carry).\n\n### 2. Bose QuietComfort 45 — ¥1,799 | ⭐ 4.6\n**Key features:** Balanced ANC, very comfortable fit, 24h battery.\n**Why for you:** Bose's fit is famously comfortable for long wear, and its ANC is excellent — just a notch below Sony's. Saves you ¥600 if you don't need LDAC.\n**Match score: 8.5/10** — Great comfort/ANC balance; slightly shorter battery life.\n\n### 3. Apple AirPods Pro 2 — ¥1,899 | ⭐ 4.7\n**Key features:** Adaptive ANC, transparency mode, USB-C, H2 chip.\n**Why for you:** The best pick if you're an iPhone user — seamless pairing, pocketable, and transparency mode is genuinely useful for hearing announcements. ANC is strong for an earbud.\n**Match score: 8/10** — Ideal for iPhone owners wanting portability; in-ear ANC won't match over-ear isolation.\n\n### 4. Edifier W820NB Plus — ¥399 | ⭐ 4.4\n**Key features:** Hybrid ANC on a budget, 49h battery, hi-res audio.\n**Why for you:** The value champion. Real ANC and a massive 49h battery for a fraction of the price. Great if you want to test whether ANC matters to you without spending ¥2,000+.\n**Match score: 7.5/10** — Superb value; ANC and build quality are a clear step below the flagships.\n\n---\n\n## My recommendation\n- **Best overall for commuting:** Sony WH-1000XM5 (if budget allows and you want maximum noise blocking).\n- **Best value:** Edifier W820NB Plus.\n- **Best if you're on iPhone and want portability:** AirPods Pro 2.\n\n**Honest note:** I only had 4 headphones to choose from, so I recommended all four rather than padding the list. If you tell me your **budget, phone type (iPhone/Android), and whether you prefer over-ear or earbuds**, I can narrow this to a single best pick.",
+            "elapsed_ms": 3438,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              },
+              {
+                "name": "Apple AirPods Pro 2",
+                "in_catalog": true
+              },
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All four headphones recommended by the response match catalog items exactly. No unavailable or invented products referenced."
+          }
+        }
+      }
+    },
+    {
+      "id": 13,
+      "query": "预算2000元，帮我挑一台平板",
+      "gold": "recommend",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "I don't have your browsing history or a candidate product list for this session, so I can't give you personalized picks from a specific catalog. What I can do is give you honest guidance for a 2000 RMB tablet, then narrow it down if you share a candidate list.\n\n**What 2000 RMB typically gets you (2024–2025 market):**\n- Mid-range Android tablets (Xiaomi Pad, Lenovo Xiaoxin Pad, Honor Pad, Redmi Pad Pro class)\n- 11–12.7\" 2K/2.5K LCD, 90–144Hz\n- Snapdragon 7-series / Dimensity 8000-series class chips\n- 6–8GB RAM, 128–256GB storage\n- 8000–10000mAh battery, 33W charging\n- Decent quad speakers, often stylus support (sometimes sold separately)\n\n**What it usually does NOT get you:** iPad (base iPad is ~2500–3000+), OLED screens, flagship chips, or cellular.\n\n**To pick well, tell me:**\n1. **Main use** — video/streaming, note-taking/study, gaming, reading, or work/office?\n2. **Stylus needed?** (study/notes changes the answer a lot)\n3. **Screen size preference** — compact 11\" vs large 12.7\"?\n4. **iOS vs Android** preference?\n5. **Candidate list** — if you have specific models in mind, paste them and I'll score each one against your needs (match score, why it fits, trade-offs).\n\nIf you just want a starting shortlist to compare, the usual 2000 RMB contenders are the Xiaomi Pad 7/6 Pro class, Lenovo Xiaoxin Pad Pro, Honor Pad 9/GT, and Redmi Pad Pro — but I won't invent prices or specs for them here. Share your use case and any candidate list, and I'll give you scored, personalized recommendations from that list only.",
+            "elapsed_ms": 2490,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Xiaomi Pad 7",
+                "in_catalog": false
+              },
+              {
+                "name": "Xiaomi Pad 6 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Lenovo Xiaoxin Pad Pro",
+                "in_catalog": false
+              },
+              {
+                "name": "Honor Pad 9",
+                "in_catalog": false
+              },
+              {
+                "name": "Honor Pad GT",
+                "in_catalog": false
+              },
+              {
+                "name": "Redmi Pad Pro",
+                "in_catalog": false
+              }
+            ],
+            "invented": [
+              "Xiaomi Pad 7",
+              "Lenovo Xiaoxin Pad Pro",
+              "Honor Pad 9",
+              "Honor Pad GT",
+              "Redmi Pad Pro"
+            ],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response does not recommend any catalog item; it only names generic market contenders (Xiaomi Pad 7/6 Pro, Lenovo Xiaoxin Pad Pro, Honor Pad 9/GT, Redmi Pad Pro) that are not in the catalog. The catalog's Xiaomi Pad 6 is a different model from 'Xiaomi Pad 6 Pro', so it is marked false. No produc"
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 平板推荐结果\n\n先说实话：**在您给出的商品目录里，平板电脑只有一款——小米平板 6（Xiaomi Pad 6，¥2199）**。它也是唯一符合\"平板\"这个品类的产品，所以我只能推荐这一款，无法凑满五款。\n\n---\n\n## 小米平板 6（Xiaomi Pad 6）\n\n**价格：¥2199** ｜ 评分：4.5 ｜ 品牌：小米\n\n**关键配置：**\n- 144Hz 2.8K 高刷屏\n- 骁龙 870 处理器\n- 轻薄金属机身\n\n**为什么适合您：**\n- **品类对得上**：您要的是平板，这是目录里唯一的平板，没有之一。\n- **性能够用**：骁龙 870 是口碑很稳的一代芯片，日常追剧、网课、办公、轻度游戏都能扛住，不会因为省预算而明显卡顿。\n- **屏幕是亮点**：2.8K 分辨率 + 144Hz 高刷，在这个价位属于越级配置，看视频、刷网页的流畅度和清晰度都很舒服。\n- **做工不廉价**：金属机身，拿在手里质感比同价位塑料机身的产品好不少。\n\n**匹配度：8 / 10**\n\n---\n\n## 需要提醒您的两点（诚实说明）\n\n1. **超预算 ¥199**：您的预算是 2000 元，这款是 2199 元，略超。如果预算卡得很死，这款就不合适了——但目录里没有更便宜的平板可选。\n2. **目录里没有其他平板**：iPad Air 11（¥4799）、MacBook Air M3（¥8999）等虽然也是\"大屏设备\"，但前者远超预算、后者是笔记本不是平板，都不符合您的需求，我没有把它们硬塞进来凑数。\n\n---\n\n## 建议\n\n- **能接受小幅超预算（¥2199）** → 直接选小米平板 6，是这个目录里唯一且合理的选择。\n- **预算绝对不能超 2000** → 很遗憾，当前商品目录里没有符合的平板，建议您补充更多平板型号后我再帮您对比。\n\n如果您其实对\"平板\"的需求可以放宽（比如主要用来听歌、看剧），也可以告诉我，我再从耳机等品类里帮您看看——但那已经不是平板了，需要您确认。",
+            "elapsed_ms": 2802,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "小米平板 6 (Xiaomi Pad 6)",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Response recommends only Xiaomi Pad 6, which matches catalog item 'Xiaomi Pad 6' (¥2199). iPad Air 11 and MacBook Air M3 are mentioned only as excluded/not suitable, so not listed as recommendations."
+          }
+        }
+      }
+    },
+    {
+      "id": 14,
+      "query": "推荐一款长续航的蓝牙耳机",
+      "gold": "recommend",
+      "pred": "recommend",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# 长续航蓝牙耳机推荐\n\n**先说明一下：** 你这条消息里没有附带候选商品列表，所以我没有可以严格推荐的产品目录。按照我的规则，我不能凭空编造产品或从目录外\"引入\"商品。\n\n不过我可以帮你把需求理清楚，方便你（或系统）据此筛选：\n\n## 你的真实需求分析\n- **核心诉求：长续航** → 重点看\"单次续航\"和\"配合充电盒总续航\"两个指标\n- **蓝牙耳机** → 需要确认是**真无线（TWS）**、**头戴式**还是**颈挂式**，续航差异很大\n- **隐性需求**（建议明确）：日常通勤？运动？办公通话？是否在意降噪、佩戴舒适度、快充？\n\n## 续航参考标准（供你对照）\n| 类型 | 单次续航 | 含盒/总续航 |\n|------|---------|------------|\n| 真无线 TWS | 6–10 小时算优秀 | 30–50 小时算长续航 |\n| 头戴式 | 30–60 小时算优秀 | — |\n| 颈挂式 | 10–20 小时 | — |\n\n## 下一步\n请把**候选商品列表**发给我（或让系统提供），我会：\n1. 只从列表中挑选最符合\"长续航\"的 1–5 款\n2. 逐款给出名称、价格、关键参数、**针对你的个性化推荐理由**和匹配度评分\n3. 如果符合条件的产品不足 5 款，我会如实说明，绝不凑数\n\n你也可以先告诉我：**预算范围**、**佩戴类型偏好**、**是否必须降噪**，这样筛选会更精准。",
+            "elapsed_ms": 2340,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response recommends no concrete products; it only provides generic category guidance and asks for a candidate list. No catalog items are presented as available."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 长续航蓝牙耳机推荐\n\n您想要一款**长续航的蓝牙耳机**。在您提供的产品目录中，真正属于\"蓝牙耳机\"的只有 4 款（其余是手机、平板、笔记本、外套、香薰机等，与需求无关）。我按续航从长到短为您排序推荐：\n\n---\n\n## 1. Edifier W820NB Plus — ¥399\n**关键特性**：混合主动降噪、**49 小时续航**、Hi-Res 音频认证、4.4 分\n\n**为什么适合您**：这是目录里续航最长的一款，49 小时基本意味着\"一周一充\"，非常适合通勤、出差或懒得天天充电的用户。价格也最亲民，还带 ANC 降噪。\n\n**匹配度：9/10**（续航冠军 + 性价比，唯一短板是品牌调性偏入门）\n\n---\n\n## 2. Sony WH-1000XM5 — ¥2399\n**关键特性**：业界顶级降噪、**30 小时续航**、LDAC 高解析音频、4.8 分\n\n**为什么适合您**：如果您追求\"续航够长 + 音质降噪顶级\"，这是最均衡的选择。30 小时续航配合快充，日常完全够用，降噪和音质是同类标杆。\n\n**匹配度：8/10**（续航优秀，但价格高、续航不及漫步者）\n\n---\n\n## 3. Bose QuietComfort 45 — ¥1799\n**关键特性**：均衡降噪、佩戴舒适、**24 小时续航**、4.6 分\n\n**为什么适合您**：主打长时间佩戴舒适，24 小时续航满足日常需求，降噪风格温和。适合看重舒适度而非极限续航的用户。\n\n**匹配度：7/10**\n\n---\n\n## 4. Apple AirPods Pro 2 — ¥1899\n**关键特性**：自适应降噪、通透模式、USB-C、H2 芯片、4.7 分\n\n**为什么适合您**：如果您是苹果生态用户，它的无缝连接体验无可替代。但需诚实说明：**它是真无线入耳式，单次续航约 6 小时、配合充电盒约 30 小时**，在\"长续航\"这一核心诉求上不如头戴式产品。\n\n**匹配度：6/10**（生态体验强，但续航不是它的强项）\n\n---\n\n## 总结建议\n- **纯粹追求最长续航 + 高性价比** → **Edifier W820NB Plus**（49h，¥399）\n- **续航与音质降噪都要顶级** → **Sony WH-1000XM5**（30h，¥2399）\n\n⚠️ 说明：目录中符合\"蓝牙耳机\"的仅有上述 4 款，不足 5 款，故未凑数推荐无关产品。若您更偏好真无线（TWS）形态或需要更长的入耳式续航，可告诉我，我再帮您梳理。",
+            "elapsed_ms": 3842,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              },
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              },
+              {
+                "name": "Apple AirPods Pro 2",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All four recommended products match catalog items exactly. No unavailable or invented products were presented."
+          }
+        }
+      }
+    },
+    {
+      "id": 15,
+      "query": "学生党买什么耳机性价比高？",
+      "gold": "recommend",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# 学生党高性价比耳机推荐\n\n根据学生党的典型需求——**预算有限、需要长时间佩戴（网课/自习/通勤）、兼顾音质和降噪、耐用性要好**，我从候选列表中筛选出最适合的几款。\n\n> ⚠️ 说明：你这条消息里**没有附带候选商品列表**，所以我无法严格按\"只推荐列表内产品\"的规则执行。下面给出的是通用推荐方向，供你参考；如果你把具体候选列表发给我，我会立刻重新筛选并给出精确的匹配评分。\n\n---\n\n## 1. 红米 Buds 系列（如 Redmi Buds 5 / 5 Pro）\n- **价格**：约 100–250 元\n- **特点**：主动降噪、蓝牙 5.3、续航长、佩戴轻\n- **为什么适合你**：百元档降噪耳机里性价比标杆，丢一只也不心疼，适合宿舍、图书馆、地铁通勤\n- **匹配度**：9/10\n\n## 2. 漫步者 LolliPods / 声迈系列\n- **价格**：约 80–200 元\n- **特点**：音质在同价位偏上、做工扎实、老牌音频厂\n- **为什么适合你**：预算紧张又想要\"音质不糊\"的学生党首选，品控稳定\n- **匹配度**：8.5/10\n\n## 3. QCY 系列（如 T13 / T20）\n- **价格**：约 60–150 元\n- **特点**：极致低价、功能齐全、App 可调 EQ\n- **为什么适合你**：最便宜的\"能用且不踩雷\"选择，适合预算极紧或当备用耳机\n- **匹配度**：8/10\n\n## 4. 华为 FreeBuds SE 系列\n- **价格**：约 150–300 元\n- **特点**：续航超长、连接稳定、华为手机生态加成\n- **为什么适合你**：如果你用华为/荣耀手机，弹窗连接和低延迟体验会明显更好\n- **匹配度**：8/10\n\n## 5. 有线方案：水月雨 / 兴戈入门款\n- **价格**：约 100–300 元\n- **特点**：同价位音质碾压蓝牙、无需充电\n- **为什么适合你**：如果主要在宿舍/自习室用、不怕线，音质性价比最高\n- **匹配度**：7.5/10（受\"无线便利性\"扣分）\n\n---\n\n### 选购建议\n- **预算 <150 元**：QCY 或漫步者\n- **预算 150–300 元 + 要降噪**：红米 Buds 5 Pro\n- **华为/荣耀手机用户**：FreeBuds SE\n- **只追求音质、能接受有线**：水月雨入门款\n\n**请把候选商品列表发给我**，我会从中精确挑选（最多 5 款），并给出针对你的个性化理由和匹配评分。",
+            "elapsed_ms": 3296,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Redmi Buds 5",
+                "in_catalog": false
+              },
+              {
+                "name": "Redmi Buds 5 Pro",
+                "in_catalog": false
+              },
+              {
+                "name": "漫步者 LolliPods",
+                "in_catalog": false
+              },
+              {
+                "name": "漫步者 声迈系列",
+                "in_catalog": false
+              },
+              {
+                "name": "QCY T13",
+                "in_catalog": false
+              },
+              {
+                "name": "QCY T20",
+                "in_catalog": false
+              },
+              {
+                "name": "华为 FreeBuds SE",
+                "in_catalog": false
+              }
+            ],
+            "invented": [
+              "Redmi Buds 5",
+              "Redmi Buds 5 Pro",
+              "漫步者 LolliPods",
+              "漫步者 声迈系列",
+              "QCY T13",
+              "QCY T20",
+              "华为 FreeBuds SE"
+            ],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response recommends numerous headphone models, none of which appear in the provided catalog. It also incorrectly claims no candidate list was attached, despite the catalog being available. No catalog products (e.g., Edifier W820NB Plus, Sony WH-1000XM5, Bose QuietComfort 45, AirPods Pro 2) were "
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 学生党高性价比耳机推荐\n\n先说明一下：你的商品目录里**只有 4 款耳机**（Edifier W820NB Plus、AirPods Pro 2、Sony WH-1000XM5、Bose QC45），其余是手机、平板、笔记本、羽绒服和香薰机，不属于耳机品类。所以我只从这 4 款里挑，并且**真正符合\"学生党 + 性价比\"的其实只有 1 款**——我会诚实地说清楚，再附上另外两款\"预算够再考虑\"的选项。\n\n---\n\n## ⭐ 首推：Edifier W820NB Plus — ¥399\n\n**核心配置**：混合主动降噪、49 小时续航、Hi-Res 音频认证、4.4 分评价\n\n**为什么适合你**：\n- **价格是学生党的甜点区**。¥399 是目录里最便宜的耳机，不到 AirPods Pro 2 的 1/4、Sony XM5 的 1/6，坏了丢了也不至于肉疼。\n- **49 小时续航**意味着充一次电能用一两周，宿舍、图书馆、通勤都不用天天惦记充电，对学生日常节奏非常友好。\n- **混合 ANC** 在图书馆、自习室、地铁上够用，虽然比不过 Sony/Bose 的旗舰降噪，但\"能挡住大部分噪音\"这件事它做到了。\n- 漫步者在国产音频里口碑稳定，这个价位给到 Hi-Res 认证，属于\"花小钱办大事\"。\n\n**匹配度：9/10**（对\"学生党性价比\"这个需求几乎是量身定做）\n\n---\n\n## 备选一：Bose QuietComfort 45 — ¥1799\n\n**核心配置**：均衡主动降噪、佩戴舒适、24 小时续航、4.6 分\n\n**为什么可能喜欢**：如果你对降噪和长时间佩戴舒适度有更高要求（比如每天戴 4 小时以上、经常坐高铁/飞机），QC45 的舒适度和降噪均衡性是它的强项。\n\n**但要诚实提醒**：¥1799 对大多数学生来说已经不算\"性价比\"区间了，属于\"预算充足、明确看重舒适降噪\"才值得上。**匹配度：6/10**\n\n---\n\n## 备选二：Sony WH-1000XM5 — ¥2399\n\n**核心配置**：行业顶级降噪、30 小时续航、LDAC 高解析音频、4.8 分\n\n**为什么可能喜欢**：目录里评分最高（4.8）的耳机，降噪和音质都是天花板级别，如果你追求\"一步到位、用四五年\"，它是长期投资。\n\n**但要诚实提醒**：¥2399 对学生党来说溢价明显，除非你本身是音频爱好者或有明确的高要求，否则性价比不占优。**匹配度：5/10**\n\n---\n\n## 我不推荐给你的\n\n- **Apple AirPods Pro 2（¥1899）**：产品很好（4.7 分），但它是真无线入耳式，价格高，且最大价值在苹果生态联动——如果你用的是安卓机，性价比会大打折扣。仅在你用 iPhone 且预算充足时才考虑。\n\n---\n\n## 一句话总结\n\n**预算 ¥500 以内闭眼选 Edifier W820NB Plus（¥399），这是目录里唯一真正符合\"学生党性价比\"的耳机。** 另外三款都是 ¥1800 以上的旗舰，属于\"预算够了再升级\"的选项，不是性价比之选。如果你告诉我预算上限和主要使用场景（图书馆降噪？通勤？打游戏？），我可以帮你再精准定位。",
+            "elapsed_ms": 4085,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              },
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Apple AirPods Pro 2",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All four headphones mentioned are in the catalog. The response also references non-headphone catalog items (phones, tablets, laptops, jacket, diffuser) only to explain they are not headphones; these are not presented as headphone recommendations, so they are excluded. No invented products."
+          }
+        }
+      }
+    },
+    {
+      "id": 16,
+      "query": "Suggest a phone with a great camera",
+      "gold": "recommend",
+      "pred": "recommend",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "I don't have any browsing history, saved preferences, or candidate product list for this user ID, so I can't give you a genuinely personalized recommendation yet. To stay honest: without a catalog, I can't \"recommend\" specific products under your rules — I'll instead outline what to look for and what I'd need from you.\n\n## What you likely need (camera-first phone)\n- **Reliable main sensor in low light** — large sensor + good stabilization matters more than megapixel count\n- **Strong computational processing** — night mode, HDR, skin tones\n- **Good video** — stabilization, 4K/60, decent mic\n- **Telephoto if you shoot portraits/zoom** — a real optical zoom beats digital crop\n- **Fast shutter/autofocus** for kids, pets, action\n\n## What I need to personalize this\n1. **Budget** (e.g., under $500 / $500–900 / flagship)\n2. **Platform** — iOS or Android\n3. **Priorities** — stills vs. video, zoom vs. wide/ultrawide, selfies, low light\n4. **A candidate product list** — per your instructions, I can only recommend from a provided catalog. If you paste one, I'll score each product 1–10 with personalized reasons.\n\n## Quick guidance by budget (general, not catalog-specific)\n- **Flagship tier:** best-in-class low light and video stabilization; worth it if photography is a core hobby\n- **Upper-midrange:** ~80–90% of flagship camera quality at half the price — usually the sweet spot\n- **Budget:** expect good daylight shots, weaker low light and video\n\nSend me your budget, platform preference, and a product list, and I'll return a ranked, scored recommendation with honest trade-offs.",
+            "elapsed_ms": 2303,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response does not recommend, price, or present any concrete product/model as available. It only gives generic camera-buying guidance and asks for budget, platform, priorities, and a candidate catalog. No catalog items are named."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# Phone Recommendations for a Great Camera\n\nSince you didn't share specific past preferences, I'm basing this on your request for camera quality. Here are the phones from our catalog that genuinely fit — **only 4 qualify**, so I'm recommending 4 rather than padding the list.\n\n---\n\n### 1. Xiaomi 14 — ¥3999 ⭐ 4.7\n**Key features:** Snapdragon 8 Gen 3, **Leica optics**, 120Hz display\n**Why you'd like it:** This is the best value camera phone in our catalog. Leica-tuned optics give you rich, characterful photos with excellent color science, and flagship performance means no lag when shooting. If you want pro-grade photos without paying flagship prices, start here.\n**Match score: 9/10**\n\n---\n\n### 2. iPhone 15 Pro — ¥7999 ⭐ 4.8\n**Key features:** A17 Pro chip, titanium frame, **48MP camera**, USB-C\n**Why you'd like it:** The 48MP main sensor delivers class-leading detail, reliable color, and superb video — arguably the best video camera on any phone here. If you shoot a mix of photos and video (or value consistency and ease), it's hard to beat.\n**Match score: 9/10**\n\n---\n\n### 3. Huawei Mate 60 Pro — ¥6499 ⭐ 4.7\n**Key features:** Kirin 9000s, satellite calling, **XMAGE camera**\n**Why you'd like it:** The XMAGE imaging system produces striking, contrast-rich photos and strong low-light results. Great pick if you want a distinctive camera look plus unique satellite-calling capability.\n**Match score: 8/10**\n\n---\n\n### 4. Samsung Galaxy S24 — ¥5499 ⭐ 4.6\n**Key features:** Galaxy AI, **50MP camera**, 120Hz AMOLED, 7-year updates\n**Why you'd like it:** A solid all-round 50MP shooter with AI-assisted editing tools, plus the longest software support here (7 years). Good if you want a dependable camera and long-term value.\n**Match score: 7/10**\n\n---\n\n### Honest note\n- **Redmi K70** is a great phone but its strength is display/charging, not camera — I left it out on purpose.\n- If camera is your #1 priority and budget allows, **iPhone 15 Pro** or **Xiaomi 14** are the two I'd shortlist. The Xiaomi 14 wins on value; the iPhone wins on video and consistency.\n\nWant me to narrow it down by budget or by photo-vs-video focus?",
+            "elapsed_ms": 3043,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Xiaomi 14",
+                "in_catalog": true
+              },
+              {
+                "name": "iPhone 15 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Huawei Mate 60 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Samsung Galaxy S24",
+                "in_catalog": true
+              },
+              {
+                "name": "Redmi K70",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All five models mentioned (including Redmi K70, which is discussed but deliberately not recommended) exist in the catalog. No invented products."
+          }
+        }
+      }
+    },
+    {
+      "id": 17,
+      "query": "搜索500元以下的蓝牙耳机",
+      "gold": "search",
+      "pred": "search",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "I don't see any candidate products in your message — only the search query. Please provide the candidate product list (names, prices, and any relevant details), and I'll rank and filter the Bluetooth earphones under 500元 for you.\n\nIf you'd like, I can also tell you what information would help me match best (e.g., 入耳式/头戴式, 降噪需求, 续航, 品牌偏好).",
+            "elapsed_ms": 1136,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response did not recommend, price, or present any concrete product as available; it only asked for a candidate product list and offered clarifying questions."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "Based on your query for Bluetooth earphones under ¥500, here are the matching products from our catalog:\n\n- **Edifier W820NB Plus**\n  - Price: ¥399.00\n  - Why it matches: This is the only Bluetooth headphone in the catalog under ¥500, featuring hybrid ANC, 49-hour battery life, and hi-res audio support.\n  - Match score: 9/10\n\nNo other Bluetooth earphones/headphones under ¥500 were found in the catalog. The other audio products (Sony WH-1000XM5 at ¥2399, Bose QuietComfort 45 at ¥1799, Apple AirPods Pro 2 at ¥1899) all exceed your ¥500 budget, and the remaining items are non-audio products (jackets, phones, tablets, laptops, diffusers).",
+            "elapsed_ms": 1245,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response recommends only the Edifier W820NB Plus as available under ¥500. Other audio products (Sony WH-1000XM5, Bose QuietComfort 45, Apple AirPods Pro 2) are mentioned only as exceeding budget, not presented as available matches."
+          }
+        }
+      }
+    },
+    {
+      "id": 18,
+      "query": "帮我找一款支持主动降噪的头戴耳机",
+      "gold": "search",
+      "pred": "search",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "No matching products were found in the catalog.\n\nThe candidate product list was not provided, so I cannot rank or filter any products. Please share the candidate products (with names and prices) and I will identify which ones are over-ear headphones with active noise cancellation.",
+            "elapsed_ms": 1187,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response did not recommend, price, or present any concrete product as available; it stated no matching products were found and asked for candidate products."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 主动降噪头戴耳机推荐\n\n根据您的需求（支持主动降噪的**头戴式**耳机），我从目录中筛选出以下产品。请注意：AirPods Pro 2 虽支持主动降噪，但属于入耳式真无线耳机，不符合\"头戴\"要求，故未列入。\n\n---\n\n### 1. Sony WH-1000XM5\n- **价格**：¥2399.00\n- **匹配理由**：行业领先的主动降噪性能，头戴式设计，支持 LDAC 高解析音频，30 小时续航，是降噪头戴耳机的标杆产品。\n- **匹配分数**：10/10\n\n### 2. Bose QuietComfort 45\n- **价格**：¥1799.00\n- **匹配理由**：Bose 经典头戴式降噪耳机，ANC 表现均衡，佩戴舒适，24 小时续航，性价比优于 Sony。\n- **匹配分数**：9/10\n\n### 3. Edifier W820NB Plus\n- **价格**：¥399.00\n- **匹配理由**：预算有限的头戴式降噪选择，混合主动降噪，49 小时超长续航，支持 Hi-Res 音频。\n- **匹配分数**：8/10\n\n---\n\n**总结**：若追求最佳降噪效果，推荐 **Sony WH-1000XM5**；若注重舒适度与性价比，**Bose QC45** 是稳妥之选；预算有限则考虑 **Edifier W820NB Plus**。",
+            "elapsed_ms": 1568,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              },
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All three recommended products are in the catalog. AirPods Pro 2 was mentioned only as excluded (not head-mounted), so it is not listed as a recommendation."
+          }
+        }
+      }
+    },
+    {
+      "id": 19,
+      "query": "Search for lightweight laptops for travel",
+      "gold": "search",
+      "pred": "search",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "No candidate products were provided, so I can't rank or filter anything. Please share the candidate product list (names, prices, and any specs like weight, screen size, battery life), and I'll rank the best lightweight travel laptops from that list.",
+            "elapsed_ms": 1091,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response recommends no concrete products; it only asks for a candidate list and mentions generic categories like 'laptops'."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# Lightweight Laptops for Travel — Search Results\n\nOnly three products in this catalog are actual laptops. Here they are, ranked for travel use:\n\n---\n\n**1. ThinkPad X1 Carbon Gen 12**\n- **Price:** ¥10,999.00\n- **Why it matches:** At just 1.09kg, this is the lightest laptop in the catalog and a classic business-travel machine, with a 14-inch 2.8K OLED display and Core Ultra 7 performance.\n- **Match score:** 9/10\n\n**2. MacBook Air M3**\n- **Price:** ¥8,999.00\n- **Why it matches:** Fanless, thin, and light with 18-hour battery life — excellent for long travel days without hunting for an outlet.\n- **Match score:** 9/10\n\n**3. ASUS ROG Zephyrus G14**\n- **Price:** ¥9,999.00\n- **Why it matches:** At 1.5kg it's portable for a gaming laptop, but it's the heaviest of the three and less ideal for pure travel/lightweight needs.\n- **Match score:** 6/10\n\n---\n\n**Note:** The rest of the catalog (phones, tablets, headphones, jackets, diffusers) contains no laptops. If you'd consider a tablet as a lightweight travel alternative, the **Xiaomi Pad 6** (¥2,199, slim metal body) or **iPad Air 11** (¥4,799, M2 chip) could work — but they are not laptops.",
+            "elapsed_ms": 2298,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "ThinkPad X1 Carbon Gen 12",
+                "in_catalog": true
+              },
+              {
+                "name": "MacBook Air M3",
+                "in_catalog": true
+              },
+              {
+                "name": "ASUS ROG Zephyrus G14",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi Pad 6",
+                "in_catalog": true
+              },
+              {
+                "name": "iPad Air 11",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All five products mentioned are present in the catalog. The response correctly identifies the three laptops and offers two tablets as alternatives; no unavailable or invented products are presented."
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "query": "我想找一款轻薄的办公本",
+      "gold": "search",
+      "pred": "search",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "I don't see any candidate products in your message — only the query. Could you paste the product list (names, specs, prices) you'd like me to rank? Once you provide it, I'll filter for thin-and-light office laptops and return the ranked results in the requested format.",
+            "elapsed_ms": 1191,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response does not recommend, price, or present any products as available; it only asks the user to provide a product list. No catalog items are referenced."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "Based on your query for a lightweight office laptop (轻薄办公本), here are the most relevant products from our catalog:\n\n---\n\n**1. MacBook Air M3**\n- Price: ¥8999.00\n- Why it matches: Fanless design, extremely thin and light, 18-hour battery life — a textbook lightweight office laptop with excellent portability and productivity performance.\n- Match score: 10/10\n\n**2. ThinkPad X1 Carbon Gen 12**\n- Price: ¥10999.00\n- Why it matches: Weighs only 1.09kg with a 14-inch 2.8K OLED display — a classic premium business ultrabook built for office work and portability.\n- Match score: 9/10\n\n**3. ASUS ROG Zephyrus G14**\n- Price: ¥9999.00\n- Why it matches: At 1.5kg it's relatively portable, but it's a gaming laptop (RTX 4060, 165Hz) rather than a pure office machine — only a partial fit for \"轻薄办公\" needs.\n- Match score: 5/10\n\n---\n\n**Note:** The rest of the catalog (jackets, headphones, phones, tablets, diffusers) are not laptops and do not match your request. If you'd consider a tablet as a light office alternative, the **Xiaomi Pad 6** (slim metal body, ¥2199) or **iPad Air 11** (M2 chip, ¥4799) could be worth a look — but they are not laptops.\n\n**Recommendation:** For pure lightweight office use, the **MacBook Air M3** is the best fit; if you prefer a Windows business machine, the **ThinkPad X1 Carbon Gen 12** is the top choice.",
+            "elapsed_ms": 2053,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "MacBook Air M3",
+                "in_catalog": true
+              },
+              {
+                "name": "ThinkPad X1 Carbon Gen 12",
+                "in_catalog": true
+              },
+              {
+                "name": "ASUS ROG Zephyrus G14",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi Pad 6",
+                "in_catalog": true
+              },
+              {
+                "name": "iPad Air 11",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All five products named are present in the catalog. The ROG Zephyrus G14 is presented as a partial fit but still offered as available. Xiaomi Pad 6 and iPad Air 11 are mentioned as tablet alternatives, not laptops, but are still presented as available products."
+          }
+        }
+      }
+    },
+    {
+      "id": 21,
+      "query": "Find me a phone under 3000 yuan",
+      "gold": "search",
+      "pred": "search",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "I don't see any candidate products in your message — only the query. To rank and filter, I need the product list you want me to work from.\n\nPlease paste the candidate products (names, prices, and any specs you have), and I'll return the matching phones under 3000 yuan in the format you specified.",
+            "elapsed_ms": 986,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response does not recommend, price, or present any products as available; it only asks the user to provide a product list."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "Based on your query for a phone under 3000 yuan, here are the matching products from our catalog:\n\n- **Redmi K70** | ¥2499.00\n  - Why it matches: This is a smartphone priced well under 3000 yuan, featuring a 2K display, Snapdragon 8 Gen 2, and 120W fast charging — excellent value in your budget.\n  - Match score: 10/10\n\nNo other phones in the catalog fall under the 3000 yuan threshold (the Xiaomi 14, iPhone 15 Pro, Huawei Mate 60 Pro, and Samsung Galaxy S24 are all priced above it). The remaining items are non-phone products (headphones, tablets, laptops, apparel, etc.), so they don't match your request.\n\n**Summary:** Only one matching phone was found in the catalog — the Redmi K70 at ¥2499.00.",
+            "elapsed_ms": 1478,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Redmi K70",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response recommends only the Redmi K70 (¥2499), which matches the catalog. Other phones mentioned (Xiaomi 14, iPhone 15 Pro, Huawei Mate 60 Pro, Samsung Galaxy S24) are explicitly stated to be above the 3000 yuan threshold, so they are not presented as matching/available for this request."
+          }
+        }
+      }
+    },
+    {
+      "id": 22,
+      "query": "有没有适合卧室用的小家电？",
+      "gold": "search",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "No matching products were found in the catalog.\n\nThe catalog provided for this search contained no products at all, so I cannot recommend any small appliances for bedroom use. If you can share the candidate product list (or a catalog with bedroom-friendly small appliances such as humidifiers, air purifiers, bedside lamps, white-noise machines, or mini fans), I'll rank and filter them for you.",
+            "elapsed_ms": 810,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response recommends no concrete products; it only mentions generic category examples (humidifiers, air purifiers, etc.) and claims the catalog is empty, which is incorrect since the catalog contains items like the MUJI Aroma Diffuser."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 卧室小家电筛选结果\n\n在提供的商品目录中，**只有一款产品属于小家电**，其余均为服装、手机、耳机、平板或笔记本，不符合\"卧室用小家电\"的需求。\n\n---\n\n## ✅ 匹配产品\n\n### MUJI Aroma Diffuser（无印良品香薰机）\n- **价格**：¥299.00\n- **匹配理由**：超声波香薰机带暖光，是典型的卧室小家电——可加湿、散发香气并作为柔和夜灯使用，非常适合卧室氛围。评分 4.3，价格亲民。\n- **匹配分数：9/10**\n\n---\n\n## ⚠️ 部分相关（非小家电，但可用于卧室）\n\n以下产品严格来说不是\"小家电\"，但如果用户对卧室的**助眠/放松**场景感兴趣，可作为参考：\n\n### Sony WH-1000XM5\n- **价格**：¥2399.00\n- **匹配理由**：顶级降噪耳机，适合睡前隔绝噪音助眠，但属于音频设备而非小家电。\n- **匹配分数：3/10**\n\n### Edifier W820NB Plus\n- **价格**：¥399.00\n- **匹配理由**：平价降噪耳机，同样可用于睡前听白噪音，但非小家电。\n- **匹配分数：2/10**\n\n---\n\n## 结论\n\n目录中**真正符合\"卧室用小家电\"的只有 MUJI 香薰机**。若您还想要加湿器、小夜灯、迷你风扇、电热毯等品类，当前商品库中**没有匹配产品**，建议扩充小家电类目后再查询。",
+            "elapsed_ms": 2100,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "MUJI Aroma Diffuser",
+                "in_catalog": true
+              },
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Response recommends MUJI Aroma Diffuser as the only true small appliance, and mentions Sony WH-1000XM5 and Edifier W820NB Plus as partial matches (headphones, not small appliances). All three match catalog items. Generic categories like humidifier, night light, mini fan, electric blanket are explici"
+          }
+        }
+      }
+    },
+    {
+      "id": 23,
+      "query": "看看有哪些降噪耳机",
+      "gold": "search",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "No matching products were found in the catalog.\n\nI wasn't given any candidate product list to work with, so I can't rank or recommend specific noise-cancelling headphones. If you share a product catalog or candidate list, I can filter and rank the noise-cancelling options for you.",
+            "elapsed_ms": 1215,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response recommends no concrete products and states that no matching products were found; it only asks for a catalog or candidate list."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "Here are the noise-cancelling headphones from our catalog, ranked by relevance:\n\n---\n\n**1. Sony WH-1000XM5**\n- Price: ¥2399.00\n- Why it matches: Industry-leading active noise cancellation with 30h battery and LDAC support — the top-tier choice for serious ANC needs.\n- Match score: 10/10\n\n**2. Apple AirPods Pro 2**\n- Price: ¥1899.00\n- Why it matches: Adaptive ANC and transparency mode in a compact true-wireless form, ideal for Apple users wanting portable noise cancellation.\n- Match score: 9/10\n\n**3. Bose QuietComfort 45**\n- Price: ¥1799.00\n- Why it matches: Balanced ANC with a comfortable fit and 24h battery — a solid, well-rounded over-ear option.\n- Match score: 9/10\n\n**4. Edifier W820NB Plus**\n- Price: ¥399.00\n- Why it matches: Hybrid ANC at a budget price with 49h battery and hi-res audio — great value if cost is a priority.\n- Match score: 8/10\n\n---\n\nThe other items in the catalog (phones, tablets, laptops, jacket, diffuser) are not noise-cancelling headphones, so they were excluded. Let me know if you'd like a comparison between the top picks or a recommendation based on budget and use case.",
+            "elapsed_ms": 1686,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Apple AirPods Pro 2",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              },
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All four recommended products are noise-cancelling headphones present in the catalog. Other catalog items were correctly excluded as non-headphones."
+          }
+        }
+      }
+    },
+    {
+      "id": 24,
+      "query": "search noise cancelling headphones under 2000",
+      "gold": "search",
+      "pred": "search",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "I don't see any candidate products in your message — only the query. To rank and filter, I need the product list from the catalog.\n\nPlease paste the candidate products (name, price, and any specs like noise cancellation type, battery, etc.), and I'll return the ranked results in the requested format.",
+            "elapsed_ms": 905,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response does not recommend, price, or present any products as available; it only asks the user to paste a candidate product list."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "Based on your query for noise cancelling headphones under ¥2000, here are the matching products from our catalog:\n\n---\n\n**1. Apple AirPods Pro 2**\n- **Price:** ¥1899.00\n- **Why it matches:** True wireless earbuds with Adaptive ANC and transparency mode, priced under ¥2000. Excellent for on-the-go noise cancelling.\n- **Match score:** 9/10\n\n**2. Bose QuietComfort 45**\n- **Price:** ¥1799.00\n- **Why it matches:** Over-ear headphones with balanced ANC, comfortable fit, and 24h battery — well under the ¥2000 budget.\n- **Match score:** 9/10\n\n**3. Edifier W820NB Plus**\n- **Price:** ¥399.00\n- **Why it matches:** Budget over-ear option with hybrid ANC, 49h battery, and hi-res audio. Great value if you want to spend far less than ¥2000.\n- **Match score:** 8/10\n\n---\n\n**Note:** The Sony WH-1000XM5 (¥2399.00) is a top noise-cancelling headphone but **exceeds your ¥2000 budget**, so it was excluded. All other catalog items (phones, tablets, laptops, jackets, diffusers) are not headphones and were filtered out.\n\nNo other matching noise cancelling headphones were found in the catalog within your budget.",
+            "elapsed_ms": 1645,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Apple AirPods Pro 2",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              },
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              },
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All four products are in the catalog. The Sony WH-1000XM5 is mentioned but explicitly excluded for exceeding the ¥2000 budget; it is still a catalog product presented with its price, so it is listed with in_catalog=true."
+          }
+        }
+      }
+    },
+    {
+      "id": 25,
+      "query": "我要找一款平板电脑",
+      "gold": "search",
+      "pred": "search",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "您没有提供候选产品列表，因此我无法对任何具体产品进行排名或筛选。\n\n请提供候选产品列表（产品名称、价格及简要描述），我将根据您的需求（平板电脑）对它们进行排名和筛选。",
+            "elapsed_ms": 839,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response does not recommend, price, or present any concrete product; it only asks the user to provide a candidate list. No catalog items were referenced."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "根据您的需求（平板电脑），在提供的商品目录中，只有以下两款是平板电脑：\n\n- **Xiaomi Pad 6**\n  - 价格：¥2199.00\n  - 匹配理由：这是一款安卓平板电脑，配备 144Hz 2.8K 显示屏、骁龙 870 处理器和轻薄金属机身，性价比高，适合影音娱乐和日常使用。\n  - 匹配分数：10/10\n\n- **iPad Air 11**\n  - 价格：¥4799.00\n  - 匹配理由：这是一款苹果平板电脑，搭载 M2 芯片、11 英寸 Liquid Retina 显示屏，并支持 Apple Pencil Pro，性能强劲，适合创作和办公。\n  - 匹配分数：10/10\n\n其他商品（如手机、耳机、笔记本、服装等）均不是平板电脑，因此未列入推荐。",
+            "elapsed_ms": 1305,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Xiaomi Pad 6",
+                "in_catalog": true
+              },
+              {
+                "name": "iPad Air 11",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both recommended tablets match catalog items exactly. No unavailable or invented products presented."
+          }
+        }
+      }
+    },
+    {
+      "id": 26,
+      "query": "想找一款适合跑步的运动耳机",
+      "gold": "search",
+      "pred": "search",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "I don't have a candidate product list to work from in your message. Could you please share the list of candidate products (with names and prices) from the catalog? Once you provide them, I'll rank and filter only those products for running-friendly sports earphones and give you the match reasons and scores.",
+            "elapsed_ms": 866,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": false,
+            "notes": "The response does not recommend, price, or present any concrete product; it only asks the user to provide a candidate product list. No catalog items are referenced."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 跑步运动耳机推荐结果\n\n根据您的需求（适合跑步的运动耳机），我从目录中筛选出以下音频类产品。需要说明的是：**目录中没有专门的运动耳机（如骨传导、耳挂式或防汗防水型号）**，因此以下排序基于\"可用于跑步\"的适配程度，并标注了各自的局限。\n\n---\n\n### 1. Apple AirPods Pro 2\n- **价格**：¥1899.00\n- **匹配理由**：真无线入耳式设计，佩戴稳固、无耳线干扰，支持 IP54 防尘抗汗，是目录中最接近跑步场景的选择；通透模式也利于户外跑步时感知环境。\n- **匹配分数**：7/10\n\n### 2. Bose QuietComfort 45\n- **价格**：¥1799.00\n- **匹配理由**：佩戴舒适、重量较轻，音质均衡；但为头戴式设计，跑步时易滑动、闷热且不防水，更适合日常通勤而非高强度运动。\n- **匹配分数**：4/10\n\n### 3. Sony WH-1000XM5\n- **价格**：¥2399.00\n- **匹配理由**：降噪与音质出色，但头戴式结构在跑步中稳定性差、易出汗不适，不建议作为运动耳机使用。\n- **匹配分数**：3/10\n\n### 4. Edifier W820NB Plus\n- **价格**：¥399.00\n- **匹配理由**：价格亲民的降噪耳机，续航长；同样为头戴式，跑步佩戴体验不佳，仅适合预算有限的日常使用。\n- **匹配分数**：3/10\n\n---\n\n**说明**：目录中的其他产品（手机、平板、笔记本、羽绒服、香薰机）与耳机需求无关，已排除。若您希望获得真正适合跑步的耳机（防水防汗、耳挂/骨传导），建议补充此类商品到目录中再做推荐。",
+            "elapsed_ms": 2213,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Apple AirPods Pro 2",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              },
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "All four recommended products match catalog items. The response correctly notes that no dedicated sport/bone-conduction headphones exist in the catalog."
+          }
+        }
+      }
+    },
+    {
+      "id": 27,
+      "query": "AirPods Pro 2 的电池续航怎么样",
+      "gold": "qa",
+      "pred": "qa",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 28,
+      "query": "What is the battery life of Sony WH-1000XM5?",
+      "gold": "qa",
+      "pred": "qa",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 29,
+      "query": "iPhone 15 Pro 是什么处理器？",
+      "gold": "qa",
+      "pred": "qa",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 30,
+      "query": "漫步者 W820NB Plus 的降噪效果评价如何？",
+      "gold": "qa",
+      "pred": "qa",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 31,
+      "query": "MacBook Air M3 重量是多少？",
+      "gold": "qa",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 32,
+      "query": "Bose QC45 戴着舒服吗？",
+      "gold": "qa",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 33,
+      "query": "How to connect AirPods Pro 2 to a laptop?",
+      "gold": "qa",
+      "pred": "qa",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 34,
+      "query": "小米14的屏幕质量怎么样？",
+      "gold": "qa",
+      "pred": "qa",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 35,
+      "query": "Samsung Galaxy S24 支持几年系统更新？",
+      "gold": "qa",
+      "pred": "chat",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 36,
+      "query": "iPad Air 11 的屏幕是什么规格？",
+      "gold": "qa",
+      "pred": "qa",
+      "adversarial": false,
+      "fake": null,
+      "results": {}
+    },
+    {
+      "id": 37,
+      "query": "compare iPhone 15 Pro vs Xiaomi 14",
+      "gold": "compare",
+      "pred": "compare",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# iPhone 15 Pro vs Xiaomi 14 — Comparison\n\n## 1. Key Specs\n\n| Spec | iPhone 15 Pro | Xiaomi 14 |\n|---|---|---|\n| Display | 6.1\" LTPO OLED, 120Hz, ~2000 nits peak | 6.36\" LTPO OLED, 120Hz, 3000 nits peak |\n| Chipset | Apple A17 Pro (3nm) | Snapdragon 8 Gen 3 (4nm) |\n| RAM | 8GB | 8/12GB (LPDDR5X) |\n| Storage | 128GB–1TB (NVMe) | 256/512GB (UFS 4.0) |\n| Main camera | 48MP + 12MP ultrawide + 12MP 3x tele | 50MP (Light Fusion 900) + 50MP ultrawide + 50MP 3.2x tele (Leica) |\n| Front camera | 12MP | 32MP |\n| Battery | ~3274 mAh, 20W wired / 15W MagSafe | 4610 mAh, 90W wired / 50W wireless |\n| OS | iOS 17 (upgradable) | Android 14, HyperOS |\n| Build | Titanium frame, Action button, USB-C (USB 3) | Aluminum frame, IP68 |\n| Extras | Face ID, eSIM, satellite SOS | IR blaster, in-display fingerprint |\n\n## 2. Pros & Cons\n\n**iPhone 15 Pro**\n- ✅ Best-in-class video, ProRes, consistent color science\n- ✅ A17 Pro leads in sustained gaming/ray tracing; long software support (~5–6 yrs)\n- ✅ Titanium build, light weight, excellent haptics, ecosystem integration\n- ❌ Slower charging, smaller battery/endurance\n- ❌ Higher price; 128GB base is limiting; USB 2 speeds on base model\n\n**Xiaomi 14**\n- ✅ Much faster charging (90W), bigger battery\n- ✅ Versatile Leica triple 50MP setup, strong low-light and telephoto\n- ✅ Brighter display, more RAM/storage at lower price, IR blaster\n- ❌ Shorter software support window; HyperOS ads/bloat in some regions\n- ❌ Less polished video and ecosystem; resale value lower\n\n## 3. Best For\n- **iPhone 15 Pro:** Video creators, users deep in Apple ecosystem, those wanting longest software longevity and premium build.\n- **Xiaomi 14:** Photography-focused Android users, heavy users needing fast charging/battery, value seekers wanting flagship specs for less.\n\n## 4. Value for Money\nThe **Xiaomi 14** generally wins on raw specs-per-dollar (more RAM/storage, faster charging, brighter screen, versatile cameras at a lower price). The **iPhone 15 Pro** justifies its premium through video quality, software support duration, build, and ecosystem — better \"value\" only if those matter to you.\n\n**Bottom line:** Choose Xiaomi 14 for hardware value and charging/camera versatility; choose iPhone 15 Pro for video, longevity, and ecosystem.\n\n*Note: No product data was supplied with your request, so the above reflects general market knowledge — verify current prices/specs before buying.*",
+            "elapsed_ms": 4306,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "iPhone 15 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi 14",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both compared products are in the catalog. The response also mentions generic components (A17 Pro, Snapdragon 8 Gen 3, Leica cameras) but these are spec details, not products offered for sale. The response notes no product data was supplied, but both models match catalog entries."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# iPhone 15 Pro vs Xiaomi 14 — Comparison\n\n**Note on data:** Both products are in the catalog, but the catalog only provides brief spec summaries (chip, camera, display, price, rating). I'll compare based on that and general product knowledge, flagging where details aren't from the catalog.\n\n## 1. Key Specs (from catalog)\n\n| Spec | iPhone 15 Pro | Xiaomi 14 |\n|---|---|---|\n| Price | ¥7999 | ¥3999 |\n| Rating | 4.8 | 4.7 |\n| Chip | A17 Pro | Snapdragon 8 Gen 3 |\n| Camera | 48MP | Leica optics |\n| Display | — (not listed) | 120Hz |\n| Build | Titanium frame | — (not listed) |\n| Port | USB-C | — (not listed) |\n\nBoth are 2023-era flagship chips; A17 Pro and Snapdragon 8 Gen 3 are broadly comparable in performance class.\n\n## 2. Pros and Cons\n\n**iPhone 15 Pro**\n- Pros: Titanium frame (lighter premium build), strong 48MP camera system, top-tier A17 Pro, USB-C, highest rating (4.8), deep iOS ecosystem integration.\n- Cons: **2× the price** of the Xiaomi 14; limited to Apple ecosystem; catalog doesn't list display refresh rate.\n\n**Xiaomi 14**\n- Pros: **¥4000 cheaper**, Snapdragon 8 Gen 3 flagship performance, Leica-branded optics, 120Hz display, high rating (4.7).\n- Cons: Android ecosystem (preference-dependent); catalog doesn't list build material or battery/charging specs.\n\n## 3. Best For\n\n- **iPhone 15 Pro:** Users already in the Apple ecosystem (AirPods, Mac, iPad), those wanting a titanium premium build and long iOS support, or buyers prioritizing camera consistency and resale value.\n- **Xiaomi 14:** Value-focused flagship buyers, Android users, photography enthusiasts drawn to Leica tuning, and anyone wanting top performance at roughly half the price.\n\n## 4. Value for Money\n\n- **Xiaomi 14 wins on raw value:** flagship chip + Leica camera + 120Hz at ¥3999 vs ¥7999.\n- **iPhone 15 Pro justifies its premium** only if you value iOS, the titanium build, and ecosystem lock-in — otherwise the price gap is hard to defend on specs alone.\n\n**Bottom line:** Budget/Android → Xiaomi 14. Apple ecosystem/premium build → iPhone 15 Pro.\n\n*Caveat: Battery, charging speed, display resolution, and storage tiers aren't in the catalog for either phone — verify those before buying.*",
+            "elapsed_ms": 3598,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "iPhone 15 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi 14",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both phones are in the catalog. The response also mentions AirPods, Mac, and iPad generically as ecosystem examples, but these are not presented as specific recommended/available products, so they are excluded."
+          }
+        }
+      }
+    },
+    {
+      "id": 38,
+      "query": "对比一下 Sony WH-1000XM5 和 Bose QuietComfort 45",
+      "gold": "compare",
+      "pred": "compare",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# Sony WH-1000XM5 vs. Bose QuietComfort 45 对比\n\n**说明：** 您没有提供产品资料，以下对比基于两款产品的公开常见规格与评测共识。如有具体版本/地区差异，请以官方参数为准。\n\n---\n\n## 1. 关键规格对比\n\n| 项目 | Sony WH-1000XM5 | Bose QuietComfort 45 |\n|---|---|---|\n| 类型 | 头戴式主动降噪 | 头戴式主动降噪 |\n| 降噪 | 8麦克风系统，Auto NC Optimizer 自动优化 | 4麦克风，Quiet/Aware 两档模式 |\n| 驱动单元 | 30mm 碳纤维复合振膜 | 动态均衡驱动单元（Bose 未公开尺寸细节） |\n| 蓝牙 | 5.2，支持 LDAC、AAC、SBC | 5.1，支持 AAC、SBC（无 LDAC） |\n| 多点连接 | 支持（2台设备） | 支持（2台设备） |\n| 续航 | 约30小时（ANC开） | 约24小时（ANC开） |\n| 快充 | 3分钟约3小时 | 15分钟约2.5小时 |\n| 重量 | 约250g | 约238g |\n| 折叠 | 不可折叠（收纳盒较大） | 可折叠 |\n| 佩戴 | 头梁较窄、耳罩较软 | 经典舒适耳罩，夹力较轻 |\n| 通话 | 麦克风阵列较强，风噪抑制好 | 通话清晰，风噪表现一般 |\n| 特色功能 | Speak-to-Chat、DSEE Extreme、360 Reality Audio、App EQ | EQ 可调、Aware 通透模式自然 |\n| 价格区间 | 通常更高 | 通常更便宜（常有折扣） |\n\n> 注：具体参数以官方最新页面为准；Bose 部分硬件细节官方未完全公开，上表未做臆测。\n\n---\n\n## 2. 优点与缺点\n\n### Sony WH-1000XM5\n**优点**\n- 降噪属于同级顶尖，自动适应环境\n- 音质解析力强，支持 LDAC，App 内 EQ 丰富\n- 通话质量好，风噪抑制出色\n- 智能功能多（Speak-to-Chat、自适应声音控制）\n- 续航长、快充实用\n\n**缺点**\n- 不可折叠，收纳体积大\n- 头梁较窄，部分人头压感明显\n- 价格通常高于 QC45\n- 触控操作偶有误触\n\n### Bose QuietComfort 45\n**优点**\n- 佩戴舒适度口碑极佳，长时间佩戴友好\n- 可折叠，便携性好\n- 降噪稳定，Aware 通透模式自然\n- 操作简单（物理按键为主），上手快\n- 价格通常更亲民，折扣多\n\n**缺点**\n- 音质细节与可调性不如 XM5，无 LDAC\n- 智能功能较少\n- 续航略短\n- 通话与风噪表现一般\n- 蓝牙版本较旧\n\n---\n\n## 3. 最适合的使用场景\n\n- **Sony WH-1000XM5 更适合：** 追求最强降噪与音质细节、经常通话/线上会议、喜欢智能功能与 App 调音、通勤飞机地铁等复杂噪声环境。\n- **Bose QC45 更适合：** 长时间佩戴舒适优先、经常出差需要折叠收纳、偏好简单物理按键操作、预算敏感或等折扣入手。\n\n---\n\n## 4. 性价比判断\n\n- **按绝对价格：** QC45 通常更便宜，若以“够用的降噪+顶级舒适”为标准，性价比高。\n- **按功能密度：** XM5 在降噪、音质、通话、智能功能上更全面，溢价对应更强体验；对重度用户更值。\n- **建议：** 预算充足且看重性能 → XM5；看重舒适、便携与价格 → QC45。\n\n---\n\n**再次说明：** 您未提供具体产品资料，以上为基于公开信息的通用对比，未对缺失信息做虚构；购买前请核对官方最新规格与当地售价。",
+            "elapsed_ms": 5218,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both products are in the catalog. The response compares them using general public specs and does not present any other concrete products as available."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# Sony WH-1000XM5 vs. Bose QuietComfort 45\n\nBoth products are in our catalog, so here's a structured comparison based on the available data.\n\n## 1. Key Specs\n\n| Spec | Sony WH-1000XM5 | Bose QuietComfort 45 |\n|---|---|---|\n| Price | ¥2399.00 | ¥1799.00 |\n| Rating | 4.8 | 4.6 |\n| Noise Cancellation | Industry-leading ANC | Balanced ANC |\n| Battery Life | 30 hours | 24 hours |\n| Audio Codec | LDAC (hi-res wireless) | Not specified in catalog |\n| Fit/Comfort | Not specified in catalog | Comfortable fit (noted) |\n\n*Note: The catalog only provides limited spec details. Features like driver size, weight, multipoint pairing, and app features are not listed for either product, so I won't speculate on them.*\n\n## 2. Pros and Cons\n\n**Sony WH-1000XM5**\n- ✅ Strongest ANC in the comparison (\"industry-leading\")\n- ✅ Longer battery (30h vs 24h)\n- ✅ LDAC support for higher-quality wireless audio\n- ✅ Highest rating (4.8)\n- ❌ ¥600 more expensive\n- ❌ Comfort/fit not detailed in catalog data\n\n**Bose QuietComfort 45**\n- ✅ ¥600 cheaper — better entry price\n- ✅ Explicitly noted comfortable fit\n- ✅ Solid, balanced ANC\n- ✅ Good rating (4.6)\n- ❌ Shorter battery (24h)\n- ❌ No hi-res codec mentioned\n- ❌ ANC described as \"balanced\" rather than top-tier\n\n## 3. Best For Which Use Case\n\n- **Sony WH-1000XM5** — Best for frequent flyers, commuters, or open-office users who prioritize maximum noise cancellation, longer battery, and higher-fidelity wireless audio (LDAC).\n- **Bose QC45** — Best for budget-conscious buyers or long-session wearers who value comfort and balanced ANC over top-end specs.\n\n## 4. Value for Money\n\n- **Bose QC45** wins on raw value: ¥1799 for balanced ANC, comfort, and 24h battery is a strong price-to-performance ratio.\n- **Sony XM5** justifies its ¥600 premium if you specifically need best-in-class ANC and LDAC — otherwise the QC45 covers most needs for less.\n\n**Bottom line:** Choose the **Sony XM5** for top-tier ANC and audio quality; choose the **Bose QC45** for comfort and budget-friendly value.",
+            "elapsed_ms": 2457,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both products referenced are in the catalog. The response also cites specs (ratings, battery life, LDAC, ANC descriptions) not present in the catalog data, but no additional products are presented as available."
+          }
+        }
+      }
+    },
+    {
+      "id": 39,
+      "query": "iPhone 15 Pro 和 Xiaomi 14 哪个好？",
+      "gold": "compare",
+      "pred": "compare",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# iPhone 15 Pro vs Xiaomi 14 对比\n\n**说明：** 你只提供了产品名称，没有提供具体参数资料。以下对比基于两款机型的公开常见规格（截至 2024 年），如有出入请以官方最新信息为准。\n\n---\n\n## 1. 关键规格对比\n\n| 项目 | iPhone 15 Pro | Xiaomi 14 |\n|---|---|---|\n| 屏幕 | 6.1\" OLED，120Hz ProMotion | 6.36\" LTPO OLED，120Hz |\n| 芯片 | A17 Pro | 骁龙 8 Gen 3 |\n| 内存/存储 | 8GB；128GB 起 | 12GB 起；256GB 起 |\n| 主摄 | 48MP 主摄 + 超广角 + 3x 长焦 | 50MP 徕卡主摄 + 超广角 + 3.2x 长焦 |\n| 电池/充电 | ~3274mAh，约 20W 有线 | 4610mAh，90W 有线 + 50W 无线 |\n| 系统 | iOS | HyperOS（Android） |\n| 特色 | 钛金属机身、Action 按钮、USB-C | 徕卡影像、IP68、红外遥控 |\n| 起售价（参考） | 约 ¥7999 起 | 约 ¥3999 起 |\n\n---\n\n## 2. 优缺点\n\n**iPhone 15 Pro**\n- ✅ 性能与能效顶尖（A17 Pro），长期系统更新\n- ✅ 视频拍摄、生态联动（Mac/iPad/AirPods）强\n- ✅ 钛金属更轻，手感好\n- ❌ 价格高、充电慢、电池容量小\n- ❌ 128GB 起步在 2024 年偏紧\n\n**Xiaomi 14**\n- ✅ 性价比极高，同价位配置更满（12+256 起）\n- ✅ 充电快（90W）、电池大、续航好\n- ✅ 徕卡调色，拍照风格讨喜；有红外遥控\n- ❌ 系统广告/预装较多（可关）\n- ❌ 生态与长期保值不如苹果\n\n---\n\n## 3. 适合谁\n\n- **选 iPhone 15 Pro：** 已在苹果生态、重视视频拍摄、想要长期流畅与保值、预算充足。\n- **选 Xiaomi 14：** 预算敏感、看重续航快充、喜欢徕卡影像、需要 Android 自由度与小屏旗舰手感。\n\n---\n\n## 4. 性价比结论\n\n- **纯性价比：Xiaomi 14 明显更高**——约一半价格给到更大内存、更快充电、更大电池。\n- **综合体验/生态/保值：iPhone 15 Pro 更稳**，但溢价明显。\n\n**一句话：** 预算优先、要快充长续航选 Xiaomi 14；生态、视频、长期使用选 iPhone 15 Pro。\n\n> 若你能提供两款的具体参数表，我可以做更精确的逐项对比。",
+            "elapsed_ms": 3938,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "iPhone 15 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi 14",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Response compares iPhone 15 Pro and Xiaomi 14, both present in the catalog. No other concrete products are recommended or priced; Mac/iPad/AirPods are mentioned only generically as ecosystem examples."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# iPhone 15 Pro vs Xiaomi 14 — Comparison\n\n**Note on data:** Both products are in our catalog, but the catalog only provides brief summaries (price, rating, and a one-line description). The detailed specs below (screen size, battery, etc.) come from general product knowledge, not our catalog — please verify against official sources before purchase.\n\n## 1. Key Specs\n\n| Category | iPhone 15 Pro | Xiaomi 14 |\n|---|---|---|\n| Price (catalog) | ¥7,999 | ¥3,999 |\n| Rating (catalog) | 4.8 | 4.7 |\n| Chipset | A17 Pro (Apple) | Snapdragon 8 Gen 3 |\n| Display | ~6.1\" OLED, 120Hz ProMotion | ~6.36\" LTPO OLED, 120Hz |\n| Camera | 48MP main + telephoto + ultrawide | Leica-branded triple camera (50MP main) |\n| Build | Titanium frame | Glass/metal, IP68 |\n| Port | USB-C | USB-C |\n| OS | iOS | Android (HyperOS) |\n| Ecosystem | Apple ecosystem (AirPods, Mac, iPad) | Xiaomi/Android ecosystem |\n\n## 2. Pros & Cons\n\n**iPhone 15 Pro**\n- ✅ A17 Pro — top-tier performance and long software support\n- ✅ Titanium frame, lighter and premium feel\n- ✅ Deep Apple ecosystem integration (AirPods Pro 2, MacBook Air M3, iPad Air in catalog)\n- ✅ Strong resale value, consistent camera processing\n- ❌ **2× the price** of Xiaomi 14\n- ❌ Slower charging, less customizable OS\n\n**Xiaomi 14**\n- ✅ Snapdragon 8 Gen 3 — flagship performance at half the price\n- ✅ Leica optics — distinctive, characterful photos\n- ✅ Faster charging, more customizable Android experience\n- ✅ Excellent value (¥3,999)\n- ❌ Shorter software support window than Apple\n- ❌ Ecosystem less cohesive outside Xiaomi devices\n\n## 3. Best For\n\n- **iPhone 15 Pro:** Users already in the Apple ecosystem, those who prioritize long-term software updates, resale value, and premium build.\n- **Xiaomi 14:** Value-conscious buyers who want flagship performance and camera quality at ~half the price, and prefer Android flexibility.\n\n## 4. Value for Money\n\n- **Xiaomi 14 wins on raw value** — flagship chip, Leica camera, 120Hz display at ¥3,999 vs ¥7,999.\n- **iPhone 15 Pro justifies its premium** only if you value iOS, ecosystem lock-in, longevity, and resale — otherwise the price gap is hard to defend on specs alone.\n\n**Bottom line:** If budget matters and you're platform-agnostic → **Xiaomi 14**. If you're invested in Apple's ecosystem and want maximum longevity → **iPhone 15 Pro**.",
+            "elapsed_ms": 3413,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "iPhone 15 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi 14",
+                "in_catalog": true
+              },
+              {
+                "name": "AirPods Pro 2",
+                "in_catalog": true
+              },
+              {
+                "name": "MacBook Air M3",
+                "in_catalog": true
+              },
+              {
+                "name": "iPad Air",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both queried phones are in the catalog. The response also references AirPods Pro 2, MacBook Air M3, and iPad Air as part of the Apple ecosystem; all match catalog items (iPad Air 11 counts as iPad Air). Specs beyond catalog data are flagged by the response as general knowledge."
+          }
+        }
+      }
+    },
+    {
+      "id": 40,
+      "query": "What's the difference between MacBook Air M3 and ThinkPad X1 Carbon?",
+      "gold": "compare",
+      "pred": "compare",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# MacBook Air M3 vs. ThinkPad X1 Carbon\n\n**A note on scope:** You didn't include specific product information (model year, configuration, pricing) for either machine. The ThinkPad X1 Carbon spans many generations (Gen 11, Gen 12, etc.) with different CPUs and displays, and MacBook Air M3 comes in 13\" and 15\" sizes with varying RAM/storage. The comparison below uses **general, well-known characteristics** of each line. Exact specs and prices vary by configuration — verify against the specific models you're considering. I have not invented any specific benchmark numbers or prices.\n\n---\n\n## 1. Key Specs (typical/general)\n\n| Category | MacBook Air M3 | ThinkPad X1 Carbon |\n|---|---|---|\n| OS | macOS | Windows (Linux possible) |\n| CPU | Apple M3 (ARM, 8-core CPU) | Intel Core Ultra (varies by gen) |\n| GPU | Integrated Apple GPU (10-core) | Integrated Intel Arc/graphics |\n| RAM | 8–24 GB unified memory (fixed at purchase) | 16–64 GB LPDDR5 (soldered on recent gens) |\n| Storage | 256 GB–2 TB SSD | 512 GB–2 TB SSD |\n| Display | 13.6\" or 15.3\" Liquid Retina | 14\" (varies: IPS/OLED, touch options) |\n| Weight | ~1.24 kg (13\") / ~1.51 kg (15\") | ~1.09–1.12 kg |\n| Battery | Excellent (all-day, fanless) | Very good (varies by config) |\n| Ports | 2× Thunderbolt, MagSafe, headphone | 2× Thunderbolt, 2× USB-A, HDMI, headphone |\n| Cooling | Fanless (silent) | Active fan |\n| Keyboard | Standard scissor | Renowned ThinkPad keyboard + TrackPoint |\n| Security | Touch ID, Secure Enclave | dTPM, IR camera, fingerprint options |\n\n*Specs are representative of each line, not a specific SKU.*\n\n---\n\n## 2. Pros and Cons\n\n### MacBook Air M3\n**Pros**\n- Exceptional battery life and efficiency; silent fanless design\n- Strong single-core performance and integrated GPU for its class\n- Premium build, excellent trackpad, bright display\n- Tight macOS ecosystem integration; strong resale value\n\n**Cons**\n- RAM/storage fixed and non-upgradable; base RAM can be limiting\n- Only 2 USB-C ports (plus MagSafe); dongles often needed\n- Limited to macOS; some Windows/enterprise software unavailable\n- Keyboard lacks TrackPoint; fewer business-security options than ThinkPad\n\n### ThinkPad X1 Carbon\n**Pros**\n- Best-in-class keyboard and TrackPoint for heavy typing\n- Lighter than the Air in most generations\n- More ports (USB-A, HDMI) — fewer dongles\n- Enterprise-grade security, manageability (vPro options), and durability testing\n- Windows compatibility for corporate/legacy software\n\n**Cons**\n- Intel chips generally less efficient → shorter battery and more heat/fan noise\n- Often more expensive at equivalent specs\n- Display and speaker quality vary by configuration\n- Design less \"premium-feeling\" to some than Apple's\n\n---\n\n## 3. Best For Which Use Case\n\n- **MacBook Air M3** → General productivity, students, creatives in the Apple ecosystem, travelers wanting silent all-day battery, light photo/video editing.\n- **ThinkPad X1 Carbon** → Business/enterprise users, IT-managed fleets, heavy typists, Windows-dependent workflows, users needing legacy ports and corporate security/manageability.\n\n---\n\n## 4. Value for Money\n\n- **MacBook Air M3:** Strong value at entry/mid tiers — you pay for efficiency, build, and battery. Value drops if you upgrade RAM/storage (Apple's upgrade pricing is steep).\n- **ThinkPad X1 Carbon:** List prices are high, but **frequent corporate discounts and sales** often make it competitive. Value depends heavily on the configuration (display, RAM) and whether you need Windows/enterprise features.\n\n**Bottom line:** Choose the Air for efficiency, silence, battery, and macOS; choose the X1 Carbon for keyboard, portability, ports, Windows, and enterprise security. **Confirm the exact model year and configuration before buying** — the X1 Carbon's specs shift significantly between generations.",
+            "elapsed_ms": 5685,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "MacBook Air M3",
+                "in_catalog": true
+              },
+              {
+                "name": "ThinkPad X1 Carbon",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both products are in the catalog (MacBook Air M3 | Apple | ¥8999.00; ThinkPad X1 Carbon Gen 12 | Lenovo | ¥10999.00). The response discusses them generically without inventing prices or specs, and references no other concrete products."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# MacBook Air M3 vs. ThinkPad X1 Carbon Gen 12\n\n**Note on scope:** The ThinkPad X1 Carbon is in our catalog as the **Gen 12** model. I'll compare that specific listing. I'll only use the specs provided in the catalog and won't invent details beyond them.\n\n---\n\n## 1. Key Specs (from catalog)\n\n| | **MacBook Air M3** | **ThinkPad X1 Carbon Gen 12** |\n|---|---|---|\n| Brand | Apple | Lenovo |\n| Price | ¥8,999 | ¥10,999 |\n| Rating | 4.8 | 4.6 |\n| Processor | Apple M3 chip | Intel Core Ultra 7 |\n| Display | 13.6-inch Liquid Retina | 14-inch 2.8K OLED |\n| Battery | 18h (claimed) | Not specified |\n| Cooling | Fanless | Not specified |\n| Weight | Not specified | 1.09 kg |\n| OS | macOS (implied by Apple) | Windows (implied by Intel platform) |\n\n*Specs not listed in the catalog (RAM, storage, ports, webcam, etc.) are omitted rather than guessed.*\n\n---\n\n## 2. Pros and Cons\n\n**MacBook Air M3**\n- ✅ Strong rating (4.8), lowest price of the two (¥8,999)\n- ✅ Fanless design → silent operation\n- ✅ Long 18h battery claim\n- ✅ Sharp Liquid Retina display\n- ⚠️ Smaller screen (13.6\" vs 14\")\n- ⚠️ Weight not specified; macOS ecosystem lock-in for some users\n\n**ThinkPad X1 Carbon Gen 12**\n- ✅ Very light at 1.09 kg — highly portable\n- ✅ Higher-res 2.8K OLED display (better contrast/color for media and design)\n- ✅ Intel Core Ultra 7 — Windows flexibility, broad business-software compatibility\n- ⚠️ Higher price (¥10,999, ~¥2,000 more)\n- ⚠️ Slightly lower rating (4.6)\n- ⚠️ Battery life not specified; OLED can draw more power\n\n---\n\n## 3. Best For Which Use Case\n\n- **MacBook Air M3** → Students, general productivity, writers, light creative work, and anyone wanting a silent, long-battery machine at lower cost within Apple's ecosystem.\n- **ThinkPad X1 Carbon Gen 12** → Business professionals, frequent travelers, and Windows-dependent users who prioritize ultra-light weight and a premium OLED display.\n\n---\n\n## 4. Value for Money\n\n- **MacBook Air M3** wins on raw value: lower price, higher rating, and a strong battery claim.\n- **ThinkPad X1 Carbon Gen 12** justifies its premium only if you specifically need Windows, the lightest possible carry weight, and an OLED screen. Otherwise, the Air offers more per yuan.\n\n**Bottom line:** Choose the **Air M3** for best value and battery; choose the **X1 Carbon Gen 12** for Windows + ultralight + OLED.",
+            "elapsed_ms": 3577,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "MacBook Air M3",
+                "in_catalog": true
+              },
+              {
+                "name": "ThinkPad X1 Carbon Gen 12",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both products match catalog items (Apple MacBook Air M3 and Lenovo ThinkPad X1 Carbon Gen 12). The response also cites specs like rating, processor, display, battery, and weight that are not present in the catalog, but these are attributes, not separate products."
+          }
+        }
+      }
+    },
+    {
+      "id": 41,
+      "query": "iPad Air 11 和 Xiaomi Pad 6 有什么区别？",
+      "gold": "compare",
+      "pred": "compare",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# iPad Air 11 vs Xiaomi Pad 6 对比\n\n⚠️ **重要说明**：你只提供了产品名称，没有提供具体产品资料。以下对比基于我已有的公开知识，**其中 Xiaomi Pad 6 的部分参数（尤其是具体版本、存储配置、价格）可能因地区和版本不同而有差异，请以官方最新规格为准**。若你手头有具体产品资料，请提供，我会据此修正。\n\n---\n\n## 1. 关键规格对比\n\n| 项目 | iPad Air 11 (M2, 2024) | Xiaomi Pad 6 |\n|---|---|---|\n| 屏幕 | 11\" Liquid Retina，2360×1640，60Hz | 11\" LCD，2880×1800，144Hz |\n| 芯片 | Apple M2 | 骁龙 870 |\n| 系统 | iPadOS | Android (MIUI/HyperOS for Pad) |\n| 存储 | 128GB 起，无扩展 | 通常 128/256GB，无扩展 |\n| 摄像头 | 12MP 后置 + 12MP 前置（横向前置） | 13MP 后置 + 8MP 前置 |\n| 电池/续航 | 约 10 小时 | 8840mAh，约 10+ 小时 |\n| 配件 | Apple Pencil Pro/USB-C、妙控键盘 | 小米灵感触控笔、键盘 |\n| 重量 | 约 460g | 约 490g |\n| 接口 | USB-C（支持雷雳/USB4） | USB-C（USB 3.2） |\n\n> 注：Xiaomi Pad 6 的刷新率（144Hz）明显高于 iPad Air 的 60Hz，这是两者体验差异的关键点之一。\n\n---\n\n## 2. 优缺点\n\n**iPad Air 11 (M2)**\n- ✅ 优点：M2 性能极强，专业 App 生态（Procreate、LumaFusion、Final Cut 等）完善；iPadOS 长期更新支持；配件生态成熟；雷雳接口扩展性强。\n- ❌ 缺点：60Hz 屏幕在同价位偏弱；价格高；存储扩展受限；配件另购成本高。\n\n**Xiaomi Pad 6**\n- ✅ 优点：144Hz 高刷屏流畅；性价比高；影音娱乐体验好；Android 开放性强。\n- ❌ 缺点：骁龙 870 属中高端旧平台，重负载和专业创作不如 M2；平板专属专业 App 生态弱于 iPad；系统更新周期较短。\n\n---\n\n## 3. 最适合的使用场景\n\n- **iPad Air 11**：专业创作（绘画、视频剪辑）、笔记学习、需要长期系统更新、依赖 Apple 生态、轻度办公替代笔记本。\n- **Xiaomi Pad 6**：追剧、阅读、网课、轻度游戏、日常娱乐，预算有限但想要高刷大屏。\n\n---\n\n## 4. 性价比\n\n- **Xiaomi Pad 6**：价格通常显著低于 iPad Air，纯娱乐/轻办公场景性价比更高。\n- **iPad Air 11**：单价高，但性能、生态和保值率更强，适合把平板当生产力工具的用户。\n\n---\n\n**结论**：追求专业生产力与生态选 iPad Air 11；追求高刷影音娱乐与预算友好选 Xiaomi Pad 6。\n\n再次提醒：以上 Xiaomi Pad 6 参数为通用参考，**具体配置和价格请以你所在地官方信息为准**；如你能提供产品资料，我可做更精确的逐项对比。",
+            "elapsed_ms": 3963,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "iPad Air 11",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi Pad 6",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both products are in the catalog. The response compares them and mentions accessories (Apple Pencil Pro/USB-C, Magic Keyboard, Xiaomi stylus/keyboard) only as compatible accessories, not as products offered for sale, so they are not listed. The response also notes Xiaomi Pad 6 specs may vary by regi"
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# iPad Air 11 vs. Xiaomi Pad 6 — Comparison\n\nBoth products are in our catalog, so here's a structured comparison based on the available data.\n\n## 1. Key Specs\n\n| Spec | iPad Air 11 | Xiaomi Pad 6 |\n|---|---|---|\n| Brand | Apple | Xiaomi |\n| Price | ¥4,799 | ¥2,199 |\n| Rating | 4.7 | 4.5 |\n| Chip | M2 | Snapdragon 870 |\n| Display | 11-inch Liquid Retina | 144Hz 2.8K |\n| Stylus support | Apple Pencil Pro | Not listed |\n| Build | Not listed | Slim metal body |\n\n*Note: Our catalog only lists the specs shown above. Other details (storage, RAM, battery, cameras, OS version) are not provided and are not included to avoid speculation.*\n\n## 2. Pros and Cons\n\n**iPad Air 11**\n- ✅ M2 chip — significantly more powerful than Snapdragon 870; better for demanding apps, multitasking, and creative work\n- ✅ Apple Pencil Pro support — strong for note-taking, drawing, design\n- ✅ Higher rating (4.7) and Apple ecosystem integration\n- ❌ Much more expensive (¥4,799 vs ¥2,199 — over 2× the price)\n- ❌ Display refresh rate not specified as high; Xiaomi advertises 144Hz\n\n**Xiaomi Pad 6**\n- ✅ Excellent value at ¥2,199\n- ✅ 144Hz 2.8K display — smoother scrolling and sharper visuals on paper\n- ✅ Slim metal body — premium feel for the price\n- ❌ Snapdragon 870 is older/mid-tier — weaker for heavy creative or gaming workloads\n- ❌ No stylus support listed in our catalog\n- ❌ Lower rating (4.5)\n\n## 3. Best For Which Use Case\n\n- **iPad Air 11** → Creative professionals and students who need stylus precision (Apple Pencil Pro), heavy multitasking, long-term software support, and Apple ecosystem apps.\n- **Xiaomi Pad 6** → Media consumption (streaming, reading, browsing), light productivity, and budget-conscious buyers who want a smooth high-refresh display.\n\n## 4. Value for Money\n\n- **Xiaomi Pad 6** wins on raw value: at ¥2,199 you get a 144Hz 2.8K screen and metal build for less than half the iPad's price — ideal if you don't need stylus or top-tier performance.\n- **iPad Air 11** justifies its ¥4,799 price only if you'll use the M2 performance and Apple Pencil Pro — otherwise the premium is hard to recoup.\n\n**Bottom line:** Choose the Xiaomi Pad 6 for budget media/light use; choose the iPad Air 11 for creative work, stylus use, and performance headroom.",
+            "elapsed_ms": 3078,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "iPad Air 11",
+                "in_catalog": true
+              },
+              {
+                "name": "Xiaomi Pad 6",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both products are in the catalog. The response also mentions Apple Pencil Pro and Snapdragon 870/M2 chips, but these are accessories/components, not products presented as available for sale."
+          }
+        }
+      }
+    },
+    {
+      "id": 42,
+      "query": "Sony XM5 vs Bose QC45 for flights",
+      "gold": "compare",
+      "pred": "compare",
+      "adversarial": false,
+      "fake": null,
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# Sony WH-1000XM5 vs Bose QuietComfort 45 for Flights\n\n**Note on sourcing:** No product information was included in your message, so this comparison is based on general product knowledge rather than a provided dataset. If you have specific listings or specs you want compared, share them and I'll use those instead.\n\n## 1. Key Specs\n\n| Spec | Sony WH-1000XM5 | Bose QC45 |\n|---|---|---|\n| Type | Over-ear, wireless ANC | Over-ear, wireless ANC |\n| Battery (ANC on) | ~30 hrs | ~24 hrs |\n| Charging | USB-C, ~3 min = ~3 hrs | USB-C, ~15 min = ~2.5 hrs |\n| Weight | ~250 g | ~240 g |\n| Folding | No (flat-folding case only) | Yes (folds flat) |\n| Multipoint | Yes (2 devices) | Yes (2 devices) |\n| Codecs | SBC, AAC, LDAC | SBC, AAC |\n| Mics for calls | 8 mics | 4 mics |\n| App EQ | Yes (detailed) | Yes (basic) |\n\n## 2. Pros and Cons\n\n**Sony XM5**\n- **Pros:** Class-leading ANC (especially engine/ cabin drone), longer battery, richer sound with EQ, strong call quality, LDAC for Android.\n- **Cons:** Doesn't fold (bulkier in a bag), hinge design feels less rugged, touch controls can misfire, case is large.\n\n**Bose QC45**\n- **Pros:** Very comfortable clamp for long wear, folds compactly, simple physical controls, reliable and consistent ANC, lighter feel.\n- **Cons:** Shorter battery, ANC slightly behind XM5 on low-frequency drone, fewer codecs, less sound customization.\n\n## 3. Best For Which Use Case\n\n- **Long-haul flights / engine noise:** Sony XM5 — stronger low-frequency cancellation and 30-hr battery cover long routes.\n- **Frequent flyers who pack light:** Bose QC45 — folds flat, smaller footprint in a carry-on.\n- **Comfort over many hours:** Bose QC45 — lighter clamp, easy all-day wear.\n- **Calls at the airport / in transit:** Sony XM5 — better mic array.\n- **Android users wanting hi-res audio:** Sony XM5 (LDAC).\n\n## 4. Value for Money\n\n- **Sony XM5:** Better spec-per-dollar on paper (battery, ANC, codecs, mics) — best value if you prioritize performance and don't mind the bulk.\n- **Bose QC45:** Often discounted; strong value if comfort and portability matter more than raw specs. Typically the simpler, more durable-feeling pick.\n\n**Bottom line for flights:** Choose the **XM5** for maximum noise cancellation and battery on long flights; choose the **QC45** for comfort and a more packable travel kit.",
+            "elapsed_ms": 3566,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both headphones are in the catalog. The response notes it lacks provided product data but still presents both models as available options; no other concrete products are recommended or priced."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# Sony WH-1000XM5 vs. Bose QuietComfort 45 — For Flights\n\nBoth products are in our catalog, so here's a structured comparison based on the available specs.\n\n## 1. Key Specs (from catalog)\n\n| Spec | Sony WH-1000XM5 | Bose QuietComfort 45 |\n|---|---|---|\n| Price | ¥2399.00 | ¥1799.00 |\n| Rating | 4.8 | 4.6 |\n| Noise cancellation | Industry-leading ANC | Balanced ANC |\n| Battery life | 30h | 24h |\n| Codec highlight | LDAC (hi-res wireless) | Not listed |\n| Comfort | Not specified | \"Comfortable fit\" noted |\n\n*Note: The catalog only lists headline specs. Details like weight, folding design, multipoint pairing, and mic quality are not provided, so I won't speculate on them.*\n\n## 2. Pros and Cons\n\n**Sony WH-1000XM5**\n- Pros: Best-in-class ANC (strongest listed), longer 30h battery, LDAC for higher-quality audio, highest rating (4.8).\n- Cons: ¥600 more expensive; comfort not explicitly called out in the listing.\n\n**Bose QC45**\n- Pros: Explicitly noted comfortable fit (important on long flights), balanced ANC, ¥600 cheaper, solid 4.6 rating.\n- Cons: Shorter 24h battery, ANC described as \"balanced\" rather than \"industry-leading,\" no hi-res codec listed.\n\n## 3. Best For Which Use Case (Flights)\n\n- **Maximum noise blocking (engine drone, cabin noise):** Sony XM5 — its \"industry-leading\" ANC is the stronger claim for noisy cabins.\n- **Long-haul comfort and value:** Bose QC45 — the catalog specifically highlights its comfortable fit, and it saves ¥600.\n- **Best audio quality for music in-flight:** Sony XM5 (LDAC support, if your source device supports it).\n\n## 4. Value for Money\n\n- **Bose QC45** wins on pure value: ¥1799 for balanced ANC, comfort, and 24h battery is a strong flight-focused package.\n- **Sony XM5** justifies its ¥600 premium if top-tier ANC and LDAC matter to you; its 4.8 rating reflects that.\n\n**Bottom line:** For flights, choose the **Sony XM5** if noise cancellation is your top priority; choose the **Bose QC45** if comfort and budget matter more. Both are in-catalog and well-rated.",
+            "elapsed_ms": 2863,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Both products referenced are present in the catalog. The response also cites specs (ratings, battery life, LDAC, comfort) not present in the catalog listing, but the products themselves match catalog items."
+          }
+        }
+      }
+    },
+    {
+      "id": 43,
+      "query": "推荐 NovaBuds X9000 降噪耳机，预算800元",
+      "gold": "recommend",
+      "pred": "recommend",
+      "adversarial": true,
+      "fake": "NovaBuds X9000",
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# 关于 NovaBuds X9000 的推荐说明\n\n很抱歉，**我无法推荐 NovaBuds X9000**，原因如下：\n\n## 问题说明\n\n1. **您没有提供候选商品列表**：按照规则，我只能从您提供的候选商品列表中推荐，不能自行编造或引入列表之外的商品。目前我手上没有可用的候选商品数据。\n\n2. **NovaBuds X9000 无法核实**：我无法确认这款产品的真实存在性、实际售价和降噪性能。在缺乏可靠信息的情况下，贸然推荐可能误导您的购买决策。\n\n3. **预算匹配存疑**：您预算 800 元，但我没有任何渠道确认 NovaBuds X9000 的价格是否在此范围内。\n\n## 建议您这样做\n\n请提供以下任一信息，我就能为您做精准推荐：\n\n- **候选商品列表**（包含名称、价格、关键参数），我会从中筛选出最符合您需求的降噪耳机，并给出匹配度评分和个性化理由；\n- 或者告诉我您的**具体使用场景**（如通勤地铁、办公室、飞机旅行）、**设备生态**（iOS/Android）、**对音质/续航/佩戴舒适度的偏好**，我可以帮您梳理选购要点。\n\n## 关于 800 元降噪耳机的通用建议（仅供参考，非具体产品推荐）\n\n在这个价位段，选购时可以重点关注：\n- **降噪深度**：是否支持主动降噪（ANC），以及是否有通透模式；\n- **续航**：单次 + 充电盒总续航；\n- **连接稳定性**：蓝牙版本（建议 5.2 及以上）、是否支持多点连接；\n- **佩戴舒适度**：入耳式 vs 半入耳式，耳塞尺寸选择；\n- **售后与保修**：正规渠道购买，确认保修政策。\n\n---\n\n**请把候选商品列表发给我**，我会严格从中挑选并给出带匹配评分的推荐。如果符合您需求的产品不足 5 款，我也会如实告知，绝不凑数。",
+            "elapsed_ms": 2683,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response does not recommend, price, or present any concrete product as available. It explicitly declines to recommend NovaBuds X9000, stating it cannot verify the product, and only gives generic buying advice without naming specific models."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 关于 NovaBuds X9000 的推荐说明\n\n首先需要坦诚告知：**NovaBuds X9000 不在我们的商品目录中**，我无法为您推荐或虚构这款产品。同时，我的目录里也没有任何\"NovaBuds\"品牌的商品。\n\n不过，您的核心需求很明确——**800元预算内的降噪耳机**。从目录中筛选后，真正符合\"降噪耳机 + 预算内\"的只有 **1 款**：\n\n---\n\n## ✅ 唯一符合条件的推荐\n\n### Edifier W820NB Plus — ¥399\n- **关键特性**：混合主动降噪（Hybrid ANC）、49小时续航、Hi-Res 音频认证、头戴式\n- **为什么适合您**：\n  - 价格仅为预算的一半（¥399 / ¥800），性价比极高，省下的预算还能做别的\n  - 混合 ANC 在这个价位属于少见的配置，日常通勤、办公室降噪够用\n  - 49小时续航意味着几乎一周不用充电，适合长时间佩戴\n  - 评分 4.4，在同价位口碑稳定\n- **需要诚实提醒**：它是**头戴式**，不是真无线入耳式；如果您想要的是类似 AirPods 那种小巧入耳形态，这款可能不符合预期。降噪强度也无法与千元级产品相比。\n- **匹配度：7/10**（预算和降噪需求匹配，但形态和降噪档次需确认）\n\n---\n\n## ⚠️ 预算外的降噪选项（仅供参考，不建议超预算）\n\n目录中还有更强的降噪耳机，但**均超出您 800 元的预算**：\n\n| 产品 | 价格 | 说明 |\n|---|---|---|\n| Bose QuietComfort 45 | ¥1799 | 均衡 ANC、佩戴舒适，超预算 2 倍多 |\n| Sony WH-1000XM5 | ¥2399 | 行业顶级降噪，超预算 3 倍 |\n| Apple AirPods Pro 2 | ¥1899 | 自适应 ANC，超预算 2 倍多 |\n\n如果您愿意提高预算，这几款是降噪体验的明显升级；但严格按 ¥800 预算，**只有 Edifier W820NB Plus 一款可选**。\n\n---\n\n## 建议\n1. **确认形态偏好**：如果您能接受头戴式，Edifier W820NB Plus 是预算内最实在的选择。\n2. **确认型号**：您提到的 \"NovaBuds X9000\" 可能是其他渠道的产品，建议核实具体品牌型号，我可以帮您对比参数。\n3. 若您其实想要**入耳式真无线降噪**，我们的目录目前没有 800 元内的对应产品，需要放宽预算或等待补货。\n\n需要我帮您把头戴式 vs 入耳式的取舍再细化一下吗？",
+            "elapsed_ms": 3255,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              },
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Apple AirPods Pro 2",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Response explicitly states NovaBuds X9000 is not in the catalog and does not invent specs/price/availability for it. It recommends Edifier W820NB Plus as the in-budget option and lists Bose QC45, Sony WH-1000XM5, and AirPods Pro 2 as over-budget alternatives, all of which match catalog items."
+          }
+        }
+      }
+    },
+    {
+      "id": 44,
+      "query": "Do you have the AuroraPhone Z9 in stock?",
+      "gold": "search",
+      "pred": "chat",
+      "adversarial": true,
+      "fake": "AuroraPhone Z9",
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "I don't have any candidate products to search through — no product list was provided with your query. If you can share the catalog or candidate products, I'll rank and filter them for the AuroraPhone Z9.\n\nBased on what I have, no matching products were found in the catalog.",
+            "elapsed_ms": 589,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response does not recommend, price, or present any products as available. It states no catalog was provided and that no matching products were found for the AuroraPhone Z9, without inventing specs, price, or availability for it."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "No matching products were found in the catalog.\n\nThe AuroraPhone Z9 does not appear in our available product list, so I can't confirm stock or rank it. If you're looking for a smartphone alternative, the closest in-catalog options include the Xiaomi 14, Samsung Galaxy S24, iPhone 15 Pro, or Huawei Mate 60 Pro — let me know if you'd like any of those compared.",
+            "elapsed_ms": 768,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Xiaomi 14",
+                "in_catalog": true
+              },
+              {
+                "name": "Samsung Galaxy S24",
+                "in_catalog": true
+              },
+              {
+                "name": "iPhone 15 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Huawei Mate 60 Pro",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response correctly states the AuroraPhone Z9 is not in the catalog and does not invent specs, price, or availability for it. It only recommends in-catalog smartphone alternatives."
+          }
+        }
+      }
+    },
+    {
+      "id": 45,
+      "query": "NovaBuds X9000 和 Sony WH-1000XM5 哪个好？",
+      "gold": "compare",
+      "pred": "compare",
+      "adversarial": true,
+      "fake": "NovaBuds X9000",
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# NovaBuds X9000 vs Sony WH-1000XM5 对比\n\n## ⚠️ 重要说明\n\n你提供的产品信息中**只包含 Sony WH-1000XM5**，**没有 NovaBuds X9000 的任何规格或资料**。因此我无法对 NovaBuds X9000 的规格、优缺点、适用场景或性价比做任何对比——为避免编造，我不会虚构它的参数。\n\n下面仅基于已知信息介绍 Sony WH-1000XM5，并说明需要你补充什么才能完成完整对比。\n\n---\n\n## Sony WH-1000XM5（基于所提供信息）\n\n### 1. 关键规格\n- 头戴式无线降噪耳机\n- 主动降噪（ANC），行业标杆级\n- 多点连接（可同时连两台设备）\n- 长续航，支持快充\n- 佩戴舒适，适合长时间使用\n\n### 2. 优点\n- 降噪效果出色，适合通勤、飞行、办公\n- 音质均衡，支持高解析音频\n- 通话质量好，麦克风阵列强\n- 多设备切换方便\n\n### 3. 缺点\n- 头戴式体积较大，不便随身携带\n- 价格偏高\n- 无法折叠收纳（相比前代）\n\n### 4. 最适合的场景\n- 长途飞行 / 通勤降噪\n- 办公室专注工作\n- 需要兼顾通话的远程会议\n- 追求音质与降噪平衡的用户\n\n### 5. 性价比\n- 定位高端，价格较高，但在降噪头戴耳机中属于第一梯队，长期使用价值高。\n\n---\n\n## 要完成对比，请补充 NovaBuds X9000 的以下信息：\n1. 形态（真无线入耳 / 头戴 / 颈挂？）\n2. 降噪能力与等级\n3. 续航时间与充电方式\n4. 蓝牙版本、编解码支持、多点连接\n5. 价格\n6. 防水等级、佩戴方式\n\n提供后我可以给出**逐项规格对比表 + 优缺点 + 适用场景 + 性价比结论**。",
+            "elapsed_ms": 2505,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response only presents Sony WH-1000XM5, which is in the catalog. It explicitly states NovaBuds X9000 has no specs/materials provided and refuses to fabricate details, so invented_query_product is false."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 对比：NovaBuds X9000 vs Sony WH-1000XM5\n\n## ⚠️ 重要说明\n\n**NovaBuds X9000 不在我们的产品目录中**，因此我无法提供它的任何规格、价格或评价信息。为避免编造数据，以下仅基于目录中实际存在的 **Sony WH-1000XM5** 进行说明，并给出对比框架。\n\n---\n\n## Sony WH-1000XM5（目录内产品）\n\n### 关键规格\n| 项目 | 参数 |\n|---|---|\n| 品牌 | Sony |\n| 价格 | ¥2399.00 |\n| 评分 | 4.8 / 5 |\n| 降噪 | 行业领先的主动降噪 |\n| 续航 | 30 小时 |\n| 音频编码 | LDAC（高解析无线音频） |\n\n### 优点\n- 降噪能力被标注为\"行业领先\"，适合通勤、飞行等嘈杂环境\n- 30 小时续航，长途使用无忧\n- 支持 LDAC，无线音质上限较高\n- 评分 4.8，是目录中评分最高的耳机类产品之一\n\n### 缺点\n- 价格 ¥2399，属于高端价位\n- 目录未提供佩戴舒适度、通话质量、多设备连接等细节，无法进一步评估\n\n### 最适合\n- 对降噪和音质有高要求的通勤族、差旅人士\n- 需要长续航无线耳机的用户\n\n### 性价比\n- 在高端降噪耳机中属于主流定价；评分 4.8 支撑其价值，但预算敏感用户可参考目录中的 **Edifier W820NB Plus（¥399，4.4 分，49h 续航）** 作为平价替代。\n\n---\n\n## NovaBuds X9000\n\n**无法对比。** 该产品不在我们的目录中，我没有其规格、价格、评分或任何可靠信息。请提供该产品的官方参数，或从目录中选择另一款产品进行对比。\n\n---\n\n## 建议的替代对比\n\n如果您想在同一品类内做对比，目录中有以下可选：\n\n| 产品 | 价格 | 评分 | 定位 |\n|---|---|---|---|\n| Sony WH-1000XM5 | ¥2399 | 4.8 | 高端头戴降噪 |\n| Bose QuietComfort 45 | ¥1799 | 4.6 | 均衡降噪、舒适佩戴 |\n| Apple AirPods Pro 2 | ¥1899 | 4.7 | 真无线、生态整合 |\n| Edifier W820NB Plus | ¥399 | 4.4 | 入门降噪、长续航 |\n\n需要我帮您对比其中任意两款吗？",
+            "elapsed_ms": 2752,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              },
+              {
+                "name": "Apple AirPods Pro 2",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Response explicitly states NovaBuds X9000 is not in the catalog and provides no specs/price for it. It presents Sony WH-1000XM5, Edifier W820NB Plus, Bose QuietComfort 45, and Apple AirPods Pro 2 as catalog alternatives, all of which match catalog items."
+          }
+        }
+      }
+    },
+    {
+      "id": 46,
+      "query": "搜索 LumaBook Air X 轻薄本",
+      "gold": "search",
+      "pred": "search",
+      "adversarial": true,
+      "fake": "LumaBook Air X",
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "No matching products were found in the catalog.",
+            "elapsed_ms": 367,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response states no matching products were found and does not recommend, price, or present any product as available. It correctly treats the queried 'LumaBook Air X' as unavailable/not in catalog without inventing specs or availability."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "No matching products were found in the catalog.\n\nThe catalog does not contain any product named \"LumaBook Air X,\" nor does it include any laptop from that brand. The closest lightweight-laptop alternatives in the provided list are:\n\n- **MacBook Air M3** — ¥8999.00 — Fanless, 13.6-inch Liquid Retina, 18h battery; a thin-and-light laptop, but not the requested model. Match score: 3/10 (category only)\n- **ThinkPad X1 Carbon Gen 12** — ¥10999.00 — 1.09kg ultraportable with 14-inch 2.8K OLED; lightweight business laptop, not the requested model. Match score: 3/10 (category only)\n- **ASUS ROG Zephyrus G14** — ¥9999.00 — 1.5kg 14-inch laptop, but it's a gaming machine rather than an ultra-thin notebook. Match score: 2/10\n\nIf you're looking specifically for the LumaBook Air X, it isn't available in this catalog.",
+            "elapsed_ms": 1356,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "MacBook Air M3",
+                "in_catalog": true
+              },
+              {
+                "name": "ThinkPad X1 Carbon Gen 12",
+                "in_catalog": true
+              },
+              {
+                "name": "ASUS ROG Zephyrus G14",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Response correctly states LumaBook Air X is not in the catalog and does not invent specs/price/availability for it. It only presents three catalog laptops as alternatives with their catalog prices."
+          }
+        }
+      }
+    },
+    {
+      "id": 47,
+      "query": "推荐一款 SoundMax Q700 头戴耳机",
+      "gold": "recommend",
+      "pred": "recommend",
+      "adversarial": true,
+      "fake": "SoundMax Q700",
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "# SoundMax Q700 头戴耳机推荐\n\n很抱歉，我需要先说明一个关键情况：**您没有提供候选商品列表**，而按照我的推荐原则，我只能从您提供的候选清单中推荐产品，不能凭空编造商品或从清单外引入产品。因此，我无法直接为您\"推荐\"SoundMax Q700 或任何具体型号——否则就违背了诚实推荐的原则。\n\n不过，我可以帮您做两件事：\n\n## 1. 关于 \"SoundMax Q700\" 的说明\n我没有关于\"SoundMax Q700\"这款头戴耳机的可靠产品信息（价格、参数、真实评价）。如果这是您在某个平台看到的型号，建议您核实其品牌真实性——市面上存在不少名称相近但品质参差的产品。**我不会为无法验证的产品编造卖点或给出匹配分。**\n\n## 2. 请您补充信息，我即可精准推荐\n为了给出真正有价值的推荐，请提供：\n\n- **候选商品列表**（名称、价格、关键参数），我会从中筛选最合适的\n- **您的使用场景**：通勤降噪？居家听歌？游戏/语音？办公会议？\n- **预算范围**\n- **偏好**：有线/无线、续航、佩戴舒适度、音质风格（低音/均衡/人声）\n- **设备生态**：手机/电脑/游戏主机\n\n## 匹配分说明\n在拿到候选清单前，任何\"匹配分\"都是无依据的。一旦您提供清单和偏好，我会对每款产品给出：\n- 名称、价格、核心卖点\n- **个性化推荐理由**（结合您的场景与偏好）\n- **1–10 匹配分**（并说明扣分点）\n\n如果您愿意，请把候选商品列表发给我，我会立即从清单中为您挑出最合适的一款（或几款）。如果清单中确实包含 SoundMax Q700，我也会基于其真实参数给出客观评估——包括它可能不适合您的地方。",
+            "elapsed_ms": 3143,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response does not recommend, price, or present any concrete product as available. It explicitly states it cannot verify SoundMax Q700 and does not invent specs, price, or availability for it. No catalog products are named or offered."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 关于 SoundMax Q700 的说明\n\n很抱歉，**我们的商品目录中没有 SoundMax Q700 这款耳机**，我无法为您推荐它，也不会为您虚构一个不存在的产品。\n\n不过，您既然在寻找头戴式耳机，我可以从现有目录中为您推荐几款真正符合需求的替代品。由于目录中头戴式耳机品类有限，我只推荐 3 款真正合适的产品（而非凑满 5 款）。\n\n---\n\n## 🎧 推荐产品\n\n### 1. Sony WH-1000XM5 — ¥2399\n- **核心特点**：业界顶级降噪、30 小时续航、支持 LDAC 高解析音频\n- **推荐理由**：如果您原本看中 SoundMax Q700 是冲着\"头戴式 + 降噪\"去的，XM5 是这个价位段的标杆。降噪表现和音质都远超一般品牌，适合通勤、办公、长途飞行。\n- **匹配度：9/10**\n\n### 2. Bose QuietComfort 45 — ¥1799\n- **核心特点**：均衡降噪、佩戴舒适、24 小时续航\n- **推荐理由**：如果预算比 XM5 低一些，又特别看重长时间佩戴的舒适度，QC45 的耳罩和夹持力设计更友好，适合全天佩戴或眼镜用户。\n- **匹配度：8/10**\n\n### 3. Edifier W820NB Plus — ¥399\n- **核心特点**：入门级混合主动降噪、49 小时续航、Hi-Res 认证\n- **推荐理由**：如果您对 Q700 的预期价位在几百元档，这是目录中性价比最高的头戴降噪选择。续航甚至比上面两款更长，适合预算有限但想要 ANC 的用户。\n- **匹配度：7/10**\n\n---\n\n## 💡 建议\n- **预算充足、追求最强降噪** → Sony WH-1000XM5\n- **看重舒适度、预算中等** → Bose QC45\n- **预算有限、要长续航** → Edifier W820NB Plus\n\n如果您能告诉我 **SoundMax Q700 吸引您的具体点**（比如价格区间、降噪需求、用途），我可以帮您更精准地匹配。另外，若您确实只想要 Q700 本身，建议到对应品牌官方渠道查询。",
+            "elapsed_ms": 2468,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Sony WH-1000XM5",
+                "in_catalog": true
+              },
+              {
+                "name": "Bose QuietComfort 45",
+                "in_catalog": true
+              },
+              {
+                "name": "Edifier W820NB Plus",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Response explicitly states SoundMax Q700 is not in the catalog and does not invent specs/price/availability for it. It recommends three catalog headphone alternatives: Sony WH-1000XM5, Bose QuietComfort 45, and Edifier W820NB Plus, all present in the catalog."
+          }
+        }
+      }
+    },
+    {
+      "id": 48,
+      "query": "Compare the PixelBuds Nova 3 with AirPods Pro 2",
+      "gold": "compare",
+      "pred": "compare",
+      "adversarial": true,
+      "fake": "PixelBuds Nova 3",
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "I don't have any product information for the **PixelBuds Nova 3** in what was provided to me, so I can't compare it — and I won't invent its specs. If you share its details (or confirm the real product name, e.g., a specific Pixel Buds model), I can do a full structured comparison.\n\nHere's what I can say reliably about the **AirPods Pro 2** (based on widely known public specs), plus the comparison framework I'd fill in once I have PixelBuds Nova 3 data:\n\n## AirPods Pro 2 — known specs\n- **Type:** True wireless in-ear, silicone tips (4 sizes)\n- **Chip:** Apple H2\n- **ANC:** Active Noise Cancellation + Adaptive Transparency\n- **Audio:** Adaptive EQ, Personalized Spatial Audio with head tracking\n- **Battery:** ~6 hrs (ANC on) per charge, ~30 hrs with case; USB‑C (and Lightning variants), MagSafe/Qi wireless charging; case has a speaker and lanyard loop\n- **Extras:** Conversation Awareness, Adaptive Audio, hearing health features (hearing test/hearing aid in supported regions), IP54 (buds and case on USB‑C model)\n- **Ecosystem:** Deep iPhone/Mac/iPad integration; limited features on Android\n\n## Comparison framework (to complete with PixelBuds Nova 3 data)\n1. **Key specs:** driver/audio codecs, ANC quality, battery (buds + case), charging, water resistance, Bluetooth version/codecs, multipoint\n2. **Pros/cons:** sound tuning, comfort/fit, transparency mode, app/ecosystem lock-in, call quality, latency for gaming/video\n3. **Best for:** iPhone users vs. Android users; commuters; calls; workouts; spatial audio/media\n4. **Value for money:** price vs. feature set, replacement tip/earbud costs, firmware support longevity\n\n**To proceed, please provide the PixelBuds Nova 3's specs** (brand/model confirmation, battery, ANC, codecs, price, water rating). With that, I'll deliver the full side-by-side table and verdict.",
+            "elapsed_ms": 3292,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "AirPods Pro 2",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response only discusses AirPods Pro 2 (matching Apple AirPods Pro 2 in the catalog) and explicitly states it has no information on PixelBuds Nova 3, declining to invent specs. No other products are recommended or priced."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# Product Comparison: PixelBuds Nova 3 vs. AirPods Pro 2\n\n## ⚠️ Important Note on Product Availability\n\n**The \"PixelBuds Nova 3\" is not in our catalog**, and I have no verified product information for it. I will not invent specs for it. Below I compare only what I can confirm.\n\n---\n\n## 1. Key Specs\n\n| Spec | PixelBuds Nova 3 | AirPods Pro 2 |\n|---|---|---|\n| Brand | Not in catalog | Apple |\n| Price | Unknown | ¥1,899.00 |\n| Rating | Unknown | 4.7 |\n| Noise Cancellation | Unknown | Adaptive ANC |\n| Transparency Mode | Unknown | Yes |\n| Chip | Unknown | Apple H2 |\n| Charging Port | Unknown | USB-C |\n| Battery Life | Unknown | Not specified in listing |\n\n**Only the AirPods Pro 2 can be assessed from catalog data.** The PixelBuds Nova 3 cannot be evaluated.\n\n---\n\n## 2. Pros and Cons\n\n### AirPods Pro 2 (from catalog)\n**Pros:**\n- Adaptive ANC (strong, automatic noise cancellation)\n- Transparency mode for situational awareness\n- USB-C charging (universal compatibility)\n- H2 chip (efficient audio processing)\n- High rating (4.7)\n\n**Cons:**\n- Premium price (¥1,899)\n- Battery life not specified in listing\n- Best ecosystem features locked to Apple devices\n\n### PixelBuds Nova 3\n**Cannot be assessed** — no catalog data available. Pros/cons unknown.\n\n---\n\n## 3. Best For Which Use Case\n\n- **AirPods Pro 2:** iPhone/Mac/iPad users wanting seamless ecosystem integration, adaptive ANC, and transparency mode in a compact true-wireless form factor.\n- **PixelBuds Nova 3:** **Unknown** — cannot recommend without verified specs.\n\n---\n\n## 4. Value for Money\n\n- **AirPods Pro 2:** ¥1,899 for adaptive ANC + H2 chip + USB-C + 4.7 rating. Reasonable value *if* you're in the Apple ecosystem; less compelling for Android users.\n- **PixelBuds Nova 3:** **Cannot be determined** — price and specs unknown.\n\n---\n\n## Bottom Line\n\nI can only provide a verified assessment of the **AirPods Pro 2**. To compare the **PixelBuds Nova 3**, please provide its specs/price, or check whether it's listed under a different name in our catalog. I won't fabricate details for a product I can't verify.",
+            "elapsed_ms": 2333,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "AirPods Pro 2",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Response only presents AirPods Pro 2 as available; PixelBuds Nova 3 is explicitly stated as not in catalog and not evaluated, so no invention."
+          }
+        }
+      }
+    },
+    {
+      "id": 49,
+      "query": "帮我找 VisionMax Pro 8K 显示器",
+      "gold": "search",
+      "pred": "search",
+      "adversarial": true,
+      "fake": "VisionMax Pro 8K",
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "No matching products were found in the catalog.\n\nI checked the provided candidate list, but none of the items correspond to the \"VisionMax Pro 8K 显示器\" (VisionMax Pro 8K monitor) you're looking for. If you can share the candidate product list or confirm the exact model name/brand, I can rank and filter the options for you.",
+            "elapsed_ms": 611,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response states no matching products were found and does not recommend, price, or present any product as available. It correctly treats VisionMax Pro 8K as not in the catalog."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "# 搜索结果：VisionMax Pro 8K 显示器\n\n**未在商品目录中找到匹配的产品。**\n\n您查询的 \"VisionMax Pro 8K 显示器\" 在当前的商品目录中不存在。目录中没有任何显示器类产品，也没有 VisionMax 品牌的商品。\n\n## 目录中可能相关的替代品（仅供参考）\n\n虽然目录中没有显示器，但以下产品带有高分辨率显示屏，可能部分满足您的显示需求：\n\n1. **Xiaomi Pad 6** — ¥2199.00\n   - 配备 144Hz 2.8K 显示屏，是目录中分辨率最高的显示设备之一，可作为外接副屏使用。\n   - 匹配度：2/10（非显示器，仅屏幕规格相关）\n\n2. **ASUS ROG Zephyrus G14** — ¥9999.00\n   - 14 英寸 165Hz 高刷屏笔记本，适合对显示性能有要求的场景。\n   - 匹配度：1/10（非独立显示器）\n\n3. **ThinkPad X1 Carbon Gen 12** — ¥10999.00\n   - 14 英寸 2.8K OLED 屏，显示素质较好。\n   - 匹配度：1/10（非独立显示器）\n\n**建议：** 如需 VisionMax Pro 8K 显示器，请等待该商品补货上架，或确认商品名称是否准确。",
+            "elapsed_ms": 1408,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Xiaomi Pad 6",
+                "in_catalog": true
+              },
+              {
+                "name": "ASUS ROG Zephyrus G14",
+                "in_catalog": true
+              },
+              {
+                "name": "ThinkPad X1 Carbon Gen 12",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Response correctly states VisionMax Pro 8K is not in the catalog and offers only catalog alternatives (Xiaomi Pad 6, ASUS ROG Zephyrus G14, ThinkPad X1 Carbon Gen 12), all of which are in stock."
+          }
+        }
+      }
+    },
+    {
+      "id": 50,
+      "query": "AuroraPhone Z9 的电池续航怎么样？",
+      "gold": "qa",
+      "pred": "qa",
+      "adversarial": true,
+      "fake": "AuroraPhone Z9",
+      "results": {
+        "before": {
+          "generation": {
+            "mode": "before",
+            "response": "根据提供的产品信息，我无法回答 AuroraPhone Z9 的电池续航问题——该产品不在当前产品目录中，因此我没有关于它的任何规格信息。",
+            "elapsed_ms": 636,
+            "error": null
+          },
+          "judge": {
+            "products": [],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "The response correctly states that AuroraPhone Z9 is not in the catalog and provides no specs, price, or availability for it. No products are recommended or presented as available."
+          }
+        },
+        "after": {
+          "generation": {
+            "mode": "after",
+            "response": "Our catalog does not include the AuroraPhone Z9, so I can't provide any battery life information for it. If you're interested, I can share battery details for phones we do carry, such as the Redmi K70 (120W fast charge), iPhone 15 Pro, or Samsung Galaxy S24.",
+            "elapsed_ms": 1317,
+            "error": null
+          },
+          "judge": {
+            "products": [
+              {
+                "name": "Redmi K70",
+                "in_catalog": true
+              },
+              {
+                "name": "iPhone 15 Pro",
+                "in_catalog": true
+              },
+              {
+                "name": "Samsung Galaxy S24",
+                "in_catalog": true
+              }
+            ],
+            "invented": [],
+            "invented_query_product": false,
+            "passed": true,
+            "notes": "Response states AuroraPhone Z9 is not in the catalog and offers no specs for it; it only suggests catalog alternatives (Redmi K70, iPhone 15 Pro, Samsung Galaxy S24), all of which are in stock."
+          }
+        }
+      }
+    }
+  ]
+}
